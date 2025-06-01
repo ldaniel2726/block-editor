@@ -1,0 +1,152 @@
+import React from 'react';
+
+export interface HeroBlockProps {
+  title?: string;
+  subtitle?: string;
+  imageUrl?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  backgroundColor?: string; // Fallback if no image
+  // New props
+  titleTextColor?: string;
+  subtitleTextColor?: string;
+  buttonSize?: 'sm' | 'md' | 'lg';
+  buttonBackgroundColor?: string;
+  buttonTextColor?: string;
+  imageOverlay?: 'none' | 'dark' | 'light';
+  imageBlur?: 'none' | 'sm' | 'md' | 'lg';
+  titleFontFamily?: string;
+  subtitleFontFamily?: string;
+  padding?: {
+    paddingTop?: number;
+    paddingRight?: number;
+    paddingBottom?: number;
+    paddingLeft?: number;
+  };
+  margin?: {
+    marginTop?: number;
+    marginRight?: number;
+    marginBottom?: number;
+    marginLeft?: number;
+  };
+}
+
+const HeroBlock: React.FC<HeroBlockProps> = ({
+  title = 'Amazing Hero Title',
+  subtitle = 'Discover the future of block editing.',
+  imageUrl,
+  ctaText = 'Learn More',
+  ctaLink = '#',
+  backgroundColor = '#E5E7EB', // Fallback bg
+  titleTextColor = '#111827',
+  subtitleTextColor = '#374151',
+  buttonSize = 'md',
+  buttonBackgroundColor = 'hsl(120 100% 50%)',
+  buttonTextColor = '#000000',
+  imageOverlay = 'none',
+  imageBlur = 'none',
+  titleFontFamily = 'system-default',
+  subtitleFontFamily = 'system-default',
+  padding = { paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 },
+  margin = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 },
+}) => {
+    const containerStyle: React.CSSProperties = {
+    backgroundColor: !imageUrl ? backgroundColor : undefined,
+    paddingTop: padding?.paddingTop ? `${padding.paddingTop}px` : undefined,
+    paddingRight: padding?.paddingRight ? `${padding.paddingRight}px` : undefined,
+    paddingBottom: padding?.paddingBottom ? `${padding.paddingBottom}px` : undefined,
+    paddingLeft: padding?.paddingLeft ? `${padding.paddingLeft}px` : undefined,
+    marginTop: margin?.marginTop ? `${margin.marginTop}px` : undefined,
+    marginRight: margin?.marginRight ? `${margin.marginRight}px` : undefined,
+    marginBottom: margin?.marginBottom ? `${margin.marginBottom}px` : undefined,
+    marginLeft: margin?.marginLeft ? `${margin.marginLeft}px` : undefined,
+  };
+
+  const getButtonSizeClasses = () => {
+    switch (buttonSize) {
+      case 'sm': return 'py-1.5 px-3 text-sm';
+      case 'lg': return 'py-3 px-6 text-lg';
+      case 'md':
+      default: return 'py-2 px-4 text-base';
+    }
+  };
+
+  const buttonStyle: React.CSSProperties = {
+    backgroundColor: buttonBackgroundColor,
+    color: buttonTextColor,
+  };
+
+  const getBlurClass = () => {
+    if (!imageUrl) return '';
+    switch (imageBlur) {
+      case 'sm': return 'blur-sm';
+      case 'md': return 'blur-md';
+      case 'lg': return 'blur-lg';
+      case 'none':
+      default: return '';
+    }
+  };
+
+  const overlayStyle: React.CSSProperties = {};
+  if (imageUrl && imageOverlay !== 'none') {
+    overlayStyle.position = 'absolute';
+    overlayStyle.inset = 0;
+    overlayStyle.zIndex = 1; // Overlay should be above blurred image but below content
+    if (imageOverlay === 'dark') {
+      overlayStyle.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+    }
+    if (imageOverlay === 'light') {
+      overlayStyle.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+    }
+  }
+
+  const getFontFamily = (fontFamilyValue?: string) => {
+    if (fontFamilyValue === 'system-default') {
+      return '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+    }
+    return fontFamilyValue;
+  };
+
+  return (
+    <div 
+      className="relative text-center min-h-[300px] flex flex-col justify-center items-center overflow-hidden"
+      style={containerStyle}
+    >
+      {imageUrl && (
+        <div 
+          className={`absolute inset-0 bg-cover bg-center ${getBlurClass()}`}
+          style={{ backgroundImage: `url(${imageUrl})`, zIndex: 0 }}
+        />
+      )}
+      {imageUrl && imageOverlay !== 'none' && (
+        <div style={overlayStyle} />
+      )}
+      <div className="relative z-10">
+        <h1 
+          className="text-4xl font-bold mb-4"
+          style={{ color: titleTextColor, fontFamily: getFontFamily(titleFontFamily) }}
+        >
+          {title}
+        </h1>
+        <p 
+          className="text-xl mb-6"
+          style={{ color: subtitleTextColor, fontFamily: getFontFamily(subtitleFontFamily) }}
+        >
+          {subtitle}
+        </p>
+        {ctaText && ctaLink && (
+          <a
+            href={ctaLink}
+            className={`font-bold rounded transition-colors hover:opacity-90 ${getButtonSizeClasses()}`}
+            style={buttonStyle}
+          >
+            {ctaText}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+
+};
+
+export default HeroBlock;

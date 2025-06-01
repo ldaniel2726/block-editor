@@ -1,0 +1,347 @@
+// blockConfig.ts
+import React from 'react';
+import dynamic from 'next/dynamic';
+import { HeroBlockProps } from '@/components/blocks/HeroBlock';
+import { TextBlockProps } from '@/components/blocks/TextBlock';
+import { ProductGridBlockProps } from '@/components/blocks/ProductGridBlock';
+import { hu } from '@/locales/hu';
+import { Package, LayoutGrid, Pilcrow } from 'lucide-react'; // Example icons, removed Type and ImageIcon
+
+// Dynamically import block components to enable code splitting for the editor
+// Adding a simple loading state for dynamic imports
+
+const fontOptions = [
+  { label: hu.fontFamilySystem, value: 'system-default' },
+  { label: hu.fontFamilyArial, value: 'Arial, sans-serif' },
+  { label: hu.fontFamilyVerdana, value: 'Verdana, sans-serif' },
+  { label: hu.fontFamilyTimes, value: 'Times New Roman, Times, serif' },
+  { label: hu.fontFamilyGeorgia, value: 'Georgia, serif' },
+  { label: hu.fontFamilyCourier, value: 'Courier New, Courier, monospace' },
+  { label: hu.fontFamilySerif, value: 'serif' },
+  { label: hu.fontFamilySansSerif, value: 'sans-serif' },
+  { label: hu.fontFamilyMonospace, value: 'monospace' },
+];
+
+const defaultFontFamily = 'system-default';
+const LoadingComponent = () => <div className="p-4 text-center text-gray-500">Loading block...</div>;
+
+const HeroBlock: React.ComponentType<HeroBlockProps> = dynamic(() => import('@/components/blocks/HeroBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const TextBlock: React.ComponentType<TextBlockProps> = dynamic(() => import('@/components/blocks/TextBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const ProductGridBlock: React.ComponentType<ProductGridBlockProps> = dynamic(() => import('@/components/blocks/ProductGridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+
+// Base properties for all field definitions
+interface BaseFieldDefinition {
+  label: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  defaultValue?: any;
+  placeholder?: string;
+  description?: string;
+}
+
+// Specific field type definitions
+interface TextFieldDefinition extends BaseFieldDefinition {
+  type: 'text' | 'textarea' | 'color' | 'image' | 'slug' | 'richtext';
+}
+
+interface NumberFieldDefinition extends BaseFieldDefinition {
+  type: 'number';
+  min?: number;
+  max?: number;
+  step?: number;
+}
+
+interface SelectFieldDefinition extends BaseFieldDefinition {
+  type: 'select';
+  options: Array<{ label: string; value: string | number }>;
+}
+
+interface RepeaterFieldDefinition extends BaseFieldDefinition {
+  type: 'repeater';
+  fields: Record<string, FieldDefinition>; // Recursive
+}
+
+interface GroupFieldDefinition extends BaseFieldDefinition {
+  type: 'group';
+  fields: Record<string, FieldDefinition>; // Recursive
+}
+
+// Union of all field types
+export type FieldDefinition =
+  | TextFieldDefinition
+  | NumberFieldDefinition
+  | SelectFieldDefinition
+  | RepeaterFieldDefinition
+  | GroupFieldDefinition;
+
+// FieldType is derived from the union of all 'type' properties in FieldDefinition
+export type FieldType = FieldDefinition['type'];
+
+export interface BlockConfig<TProps> {
+  id: string; // Unique identifier for the block type (e.g., 'hero-section')
+  name: string; // User-friendly name for the block (e.g., "Hero Section")
+  render: React.ComponentType<TProps>; // Component to render the block with specific props
+  fields: Record<string, FieldDefinition>; // Definitions for props editor
+  icon?: React.FC<React.SVGProps<SVGSVGElement>>; // Icon for the block selector in the UI
+  category?: string; // Optional: for grouping blocks in the sidebar
+}
+
+export const blockConfig: {
+  hero: BlockConfig<HeroBlockProps>;
+  text: BlockConfig<TextBlockProps>;
+  productGrid: BlockConfig<ProductGridBlockProps>;
+} = {
+  hero: {
+    id: 'hero',
+    name: hu.blockNameHero,
+    icon: LayoutGrid,
+    category: 'Layout',
+    render: HeroBlock,
+    fields: {
+      title: { type: 'text', label: hu.heroFieldTitle, defaultValue: 'Amazing Hero Title', placeholder: 'Enter main headline' },
+      titleTextColor: { type: 'color', label: hu.heroFieldTitleTextColor, defaultValue: '#111827' },
+      titleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      subtitle: { type: 'textarea', label: hu.heroFieldSubtitle, defaultValue: 'This is a catchy subtitle.', placeholder: 'Enter supporting text' },
+      subtitleTextColor: { type: 'color', label: hu.heroFieldSubtitleTextColor, defaultValue: '#374151' },
+      subtitleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      imageUrl: { type: 'image', label: hu.heroFieldImageUrl, defaultValue: '', placeholder: 'https://example.com/image.jpg' },
+      imageOverlay: {
+        type: 'select',
+        label: hu.heroFieldImageOverlay,
+        defaultValue: 'none',
+        options: [
+          { label: hu.heroFieldImageOverlayNone, value: 'none' },
+          { label: hu.heroFieldImageOverlayDark, value: 'dark' }, // e.g., rgba(0,0,0,0.5)
+          { label: hu.heroFieldImageOverlayLight, value: 'light' }, // e.g., rgba(255,255,255,0.5)
+        ],
+      },
+      imageBlur: {
+        type: 'select',
+        label: hu.heroFieldImageBlur,
+        defaultValue: 'none',
+        options: [
+          { label: hu.heroFieldImageBlurNone, value: 'none' }, // 0px
+          { label: hu.heroFieldImageBlurSmall, value: 'sm' }, // 4px
+          { label: hu.heroFieldImageBlurMedium, value: 'md' }, // 8px
+          { label: hu.heroFieldImageBlurLarge, value: 'lg' }, // 12px
+        ],
+      },
+      ctaText: { type: 'text', label: hu.heroFieldCtaButtonText, defaultValue: 'Learn More', placeholder: 'e.g., Shop Now' },
+      ctaLink: { type: 'text', label: hu.heroFieldCtaButtonLink, defaultValue: '#', placeholder: '/pricing' },
+      buttonSize: {
+        type: 'select',
+        label: hu.heroFieldButtonSize,
+        defaultValue: 'md',
+        options: [
+          { label: hu.heroFieldButtonSizeSmall, value: 'sm' },
+          { label: hu.heroFieldButtonSizeMedium, value: 'md' },
+          { label: hu.heroFieldButtonSizeLarge, value: 'lg' },
+        ],
+      },
+      buttonBackgroundColor: { type: 'color', label: hu.heroFieldButtonBackgroundColor, defaultValue: 'hsl(120 100% 50%)' }, // Neon green from memory
+      buttonTextColor: { type: 'color', label: hu.heroFieldButtonTextColor, defaultValue: '#000000' }, // Black for contrast on neon green
+      padding: {
+        type: 'group',
+        label: hu.fieldPaddingGroup,
+        fields: {
+          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      margin: {
+        type: 'group',
+        label: hu.fieldMarginGroup,
+        fields: {
+          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      backgroundColor: { type: 'color', label: hu.heroFieldBackgroundColor, defaultValue: '#E5E7EB' }, // Fallback if no image
+      // textColor: { type: 'color', label: hu.heroFieldTextColor, defaultValue: '#1F2937' }, // General text color, potentially redundant now
+    },
+  },
+  text: {
+    id: 'text',
+    name: hu.blockNameText,
+    icon: Pilcrow,
+    category: 'Content',
+    render: TextBlock,
+    fields: {
+      content: { 
+        type: 'richtext', 
+        label: hu.textFieldContent, 
+        defaultValue: '<p>Start writing your amazing content here. You can use <strong>bold</strong>, <em>italic</em>, and even <a href="#">links</a>.</p>'
+      },
+      alignment: {
+        type: 'select',
+        label: hu.textFieldAlignment,
+        defaultValue: 'left',
+        options: [
+          { label: hu.textFieldLeft, value: 'left' },
+          { label: hu.textFieldCenter, value: 'center' },
+          { label: hu.textFieldRight, value: 'right' },
+          { label: hu.textFieldJustify, value: 'justify' },
+        ],
+      },
+      fontSizeNumeric: { 
+        type: 'number', 
+        label: hu.textFieldFontSizeNumeric, 
+        defaultValue: 16,
+        placeholder: '16',
+        description: hu.descriptionSetFontSizeInPixels
+      },
+      contentFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      blockBackgroundColor: { type: 'color', label: hu.textFieldBlockBackgroundColor, defaultValue: 'transparent' },
+      textColor: { 
+        type: 'color', 
+        label: hu.textFieldColor, 
+        defaultValue: '#374151', // approx text-gray-700
+        description: hu.descriptionSetTextColorOverride
+      },
+      padding: {
+        type: 'group',
+        label: hu.fieldPaddingGroup,
+        fields: {
+          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      margin: {
+        type: 'group',
+        label: hu.fieldMarginGroup,
+        fields: {
+          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      maxWidth: {
+        type: 'select',
+        label: hu.textFieldMaxWidth,
+        defaultValue: 'max-w-none',
+        options: [
+          { label: hu.textFieldMaxWidthNone, value: 'max-w-none' },
+          { label: hu.textFieldMaxWidthProse, value: 'max-w-prose' },
+          { label: hu.textFieldMaxWidthSmall, value: 'max-w-sm' },
+          { label: hu.textFieldMaxWidthMedium, value: 'max-w-md' },
+          { label: hu.textFieldMaxWidthLarge, value: 'max-w-lg' },
+          { label: hu.textFieldMaxWidthXL, value: 'max-w-xl' },
+          { label: hu.textFieldMaxWidth2XL, value: 'max-w-2xl' },
+        ],
+        description: hu.descriptionControlsMaxWidth
+      }
+    },
+  },
+  productGrid: {
+    id: 'productGrid',
+    name: hu.blockNameProductGrid,
+    icon: Package,
+    category: 'Commerce',
+    render: ProductGridBlock,
+    fields: {
+      title: { type: 'text', label: hu.productGridFieldTitle, defaultValue: 'Featured Products', placeholder: 'e.g., Our Bestsellers' },
+      titleColor: { type: 'color', label: hu.productGridFieldTitleColor, defaultValue: '#1F2937' },
+      titleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      blockBackgroundColor: { type: 'color', label: hu.productGridFieldBlockBackgroundColor, defaultValue: 'transparent' },
+      columns: {
+        type: 'select',
+        label: hu.productGridFieldProductsToShow,
+        defaultValue: 3,
+        options: [
+          { label: hu.productGridFieldColumns2, value: 2 },
+          { label: hu.productGridFieldColumns3, value: 3 },
+          { label: hu.productGridFieldColumns4, value: 4 },
+        ],
+      },
+      gap: {
+        type: 'select',
+        label: hu.productGridFieldGap,
+        defaultValue: 'gap-6',
+        options: [
+          { label: 'Kicsi', value: 'gap-4' },
+          { label: 'Közepes', value: 'gap-6' },
+          { label: 'Nagy', value: 'gap-8' },
+        ],
+        description: hu.descriptionSelectTailwindGap
+      },
+      padding: {
+        type: 'group',
+        label: hu.fieldPaddingGroup,
+        fields: {
+          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      margin: {
+        type: 'group',
+        label: hu.fieldMarginGroup,
+        fields: {
+          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+        }
+      },
+      products: {
+        type: 'repeater',
+        label: hu.productGridProductsToShow,
+        defaultValue: [
+          { id: 'prod_1', name: 'Ergonomic Chair', imageUrl: 'https://via.placeholder.com/300x300/CCCCCC/FFFFFF?Text=Product+1', price: '$299.99', linkUrl: '#' },
+          { id: 'prod_2', name: 'Wireless Mouse', imageUrl: 'https://via.placeholder.com/300x300/AAAAAA/FFFFFF?Text=Product+2', price: '$49.99', linkUrl: '#' },
+          { id: 'prod_3', name: 'Mechanical Keyboard', imageUrl: 'https://via.placeholder.com/300x300/999999/FFFFFF?Text=Product+3', price: '$129.99', linkUrl: '#' },
+        ],
+        fields: {
+          id: { type: 'slug', label: hu.productGridFieldId, defaultValue: 'new-product', description: hu.descriptionProductGridFieldId },
+          name: { type: 'text', label: hu.productGridFieldName, defaultValue: 'New Product', placeholder: hu.productGridFieldNamePlaceholder },
+          imageUrl: { type: 'image', label: hu.productGridFieldImageUrl, defaultValue: 'https://via.placeholder.com/300?text=Image', placeholder: hu.productGridFieldImageUrlPlaceholder },
+          price: { type: 'text', label: hu.productGridFieldPrice, defaultValue: '$0.00', placeholder: hu.productGridFieldPricePlaceholder },
+          linkUrl: { type: 'text', label: hu.productGridFieldLinkUrl, defaultValue: '#', placeholder: hu.productGridFieldLinkUrlPlaceholder },
+        },
+      },
+    },
+  },
+  // Add more block types here, for example:
+  // button: { ... },
+  // image: { ... },
+  // videoEmbed: { ... },
+  // customHtml: { ... }
+};
+
+// Helper function to get a specific block's config
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const getBlockConfig = (type: string): BlockConfig<any> | undefined => {
+  return blockConfig[type as keyof typeof blockConfig];
+};
+
+// Overloads for getAllBlockConfigs
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getAllBlockConfigs(grouped: true): Record<string, BlockConfig<any>[]>;
+export function getAllBlockConfigs(grouped: false): typeof blockConfig;
+export function getAllBlockConfigs(): typeof blockConfig; // Default overload
+
+// Helper to get all block configs, perhaps grouped by category
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getAllBlockConfigs(grouped: boolean = false): typeof blockConfig | Record<string, BlockConfig<any>[]> {
+  if (!grouped) return blockConfig;
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const groupedConfigs: Record<string, BlockConfig<any>[]> = {};
+  // Cast to BlockConfig<any>[] for iteration, as Object.values returns a union of specific block config types
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  for (const block of Object.values(blockConfig) as BlockConfig<any>[]) {
+    const category = block.category || 'Uncategorized';
+    if (!groupedConfigs[category]) {
+      groupedConfigs[category] = [];
+    }
+    groupedConfigs[category].push(block);
+  }
+  return groupedConfigs;
+};
