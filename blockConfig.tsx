@@ -139,6 +139,31 @@ export const blockConfig: {
       },
       buttonBackgroundColor: { type: 'color', label: hu.heroFieldButtonBackgroundColor, defaultValue: 'hsl(120 100% 50%)' }, // Neon green from memory
       buttonTextColor: { type: 'color', label: hu.heroFieldButtonTextColor, defaultValue: '#000000' }, // Black for contrast on neon green
+      titleFontSize: { type: 'text', label: hu.heroFieldTitleFontSize, defaultValue: 'text-4xl', placeholder: 'e.g., text-4xl or 48px', description: hu.heroFieldTitleFontSizeDescription },
+      subtitleFontSize: { type: 'text', label: hu.heroFieldSubtitleFontSize, defaultValue: 'text-xl', placeholder: 'e.g., text-xl or 20px', description: hu.heroFieldSubtitleFontSizeDescription },
+      minHeightValue: { type: 'number', label: hu.heroFieldMinHeightValue, defaultValue: 300, min: 50, step: 10, placeholder: '300', description: hu.heroFieldMinHeightValueDescription },
+      contentHorizontalAlign: {
+        type: 'select',
+        label: hu.heroFieldContentHorizontalAlign,
+        defaultValue: 'center',
+        options: [
+          { label: hu.textFieldLeft, value: 'left' },
+          { label: hu.textFieldCenter, value: 'center' },
+          { label: hu.textFieldRight, value: 'right' },
+        ],
+        description: hu.heroFieldContentHorizontalAlignDescription,
+      },
+      contentVerticalAlign: {
+        type: 'select',
+        label: hu.heroFieldContentVerticalAlign,
+        defaultValue: 'center',
+        options: [
+          { label: hu.alignTop, value: 'start' },
+          { label: hu.alignMiddle, value: 'center' },
+          { label: hu.alignBottom, value: 'end' },
+        ],
+        description: hu.heroFieldContentVerticalAlignDescription,
+      },
       padding: {
         type: 'group',
         label: hu.fieldPaddingGroup,
@@ -201,6 +226,30 @@ export const blockConfig: {
         defaultValue: '#374151', // approx text-gray-700
         description: hu.descriptionSetTextColorOverride
       },
+      lineHeight: { 
+        type: 'text', 
+        label: hu.textFieldLineHeight, 
+        defaultValue: 'normal', 
+        placeholder: 'e.g., 1.5 or normal', 
+        description: hu.textFieldLineHeightDescription
+      },
+      fontWeight: {
+        type: 'select',
+        label: hu.textFieldFontWeight,
+        defaultValue: 'normal',
+        options: [
+          { label: hu.fontWeightThin, value: 100 },
+          { label: hu.fontWeightExtraLight, value: 200 },
+          { label: hu.fontWeightLight, value: 300 },
+          { label: hu.fontWeightNormalLabel, value: 'normal' }, // or 400
+          { label: hu.fontWeightMedium, value: 500 },
+          { label: hu.fontWeightSemiBold, value: 600 },
+          { label: hu.fontWeightBoldLabel, value: 'bold' }, // or 700
+          { label: hu.fontWeightExtraBold, value: 800 },
+          { label: hu.fontWeightBlack, value: 900 },
+        ],
+        description: hu.textFieldFontWeightDescription,
+      },
       padding: {
         type: 'group',
         label: hu.fieldPaddingGroup,
@@ -259,6 +308,20 @@ export const blockConfig: {
           { label: hu.productGridFieldColumns4, value: 4 },
         ],
       },
+      titleAlignment: {
+        type: 'select',
+        label: hu.productGridFieldTitleAlignment,
+        defaultValue: 'center',
+        options: [
+          { label: hu.textFieldLeft, value: 'left' },
+          { label: hu.textFieldCenter, value: 'center' },
+          { label: hu.textFieldRight, value: 'right' },
+        ],
+        description: hu.productGridFieldTitleAlignmentDescription,
+      },
+      productCardBackgroundColor: { type: 'color', label: hu.productGridFieldProductCardBackgroundColor, defaultValue: '#FFFFFF', description: hu.productGridFieldProductCardBackgroundColorDescription },
+      productNameColor: { type: 'color', label: hu.productGridFieldProductNameColor, defaultValue: '#111827', description: hu.productGridFieldProductNameColorDescription },
+      productPriceColor: { type: 'color', label: hu.productGridFieldProductPriceColor, defaultValue: '#4B5563', description: hu.productGridFieldProductPriceColorDescription },
       gap: {
         type: 'select',
         label: hu.productGridFieldGap,

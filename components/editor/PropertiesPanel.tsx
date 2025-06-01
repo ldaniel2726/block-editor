@@ -469,8 +469,8 @@ const PropertiesPanel: React.FC = () => {
   };
 
   return (
-    <div className="w-80 text-gray-200 bg-zinc-900 p-6 border-l border-zinc-600 h-screen overflow-y-auto">
-      <h3 className="text-xl font-semibold mb-6 sticky top-0 bg-zinc-900 py-4 border-b border-zinc-600">{hu.editTitle(blockConfig.name)}</h3>
+    <div className="w-80 text-gray-200 bg-zinc-900 p-6 pt-0 border-l border-zinc-600 h-screen overflow-y-auto">
+      <h3 className="text-xl font-semibold mb-6 sticky top-0 bg-zinc-900 pt-6 pb-4 border-b border-zinc-600 z-50">{hu.editTitle(blockConfig.name)}</h3>
       <div className="mt-4">
         {Object.entries(blockConfig.fields).map(([fieldName, fieldDef]) => 
           renderField(fieldName, fieldDef as FieldDefinition)

@@ -1,10 +1,10 @@
 import React from 'react';
 import { useBlockEditorStore, BlockInstance, getBlockConfigByType } from '@/store/useBlockEditorStore';
-import { useEditorSettingsStore } from '@/store/useEditorSettingsStore'; // Added
+import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, DragEndEvent } from '@dnd-kit/core';
 import { arrayMove, SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Trash2 } from 'lucide-react'; // For drag handle and delete icon
+import { GripVertical, Trash2 } from 'lucide-react';
 
 // SortableItem wrapper for each block
 const SortableBlockItem: React.FC<{ block: BlockInstance }> = ({ block }) => {

@@ -29,6 +29,11 @@ export interface ProductGridBlockProps {
     marginBottom?: number;
     marginLeft?: number;
   };
+  // New styling props
+  productCardBackgroundColor?: string;
+  productNameColor?: string;
+  productPriceColor?: string;
+  titleAlignment?: 'left' | 'center' | 'right';
 }
 
 const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
@@ -40,6 +45,11 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
   titleFontFamily = 'system-default',
   padding = { paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 },
   margin = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 },
+  // New defaults
+  productCardBackgroundColor = '#FFFFFF',
+  productNameColor = '#111827',
+  productPriceColor = '#4B5563',
+  titleAlignment = 'center',
   products = [
     { id: 'prod_1', name: 'Ergonomic Chair', imageUrl: 'https://via.placeholder.com/300x300/CCCCCC/FFFFFF?Text=Product+1', price: '$299.99', linkUrl: '#' },
     { id: 'prod_2', name: 'Wireless Mouse', imageUrl: 'https://via.placeholder.com/300x300/AAAAAA/FFFFFF?Text=Product+2', price: '$49.99', linkUrl: '#' },
@@ -69,6 +79,15 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
     return fontFamilyValue;
   };
 
+  const getTitleAlignmentClass = () => {
+    switch (titleAlignment) {
+      case 'left': return 'text-left';
+      case 'right': return 'text-right';
+      case 'center':
+      default: return 'text-center';
+    }
+  };
+
   const titleStyle: React.CSSProperties = {
     color: titleColor,
     fontFamily: getFontFamily(titleFontFamily),
@@ -76,11 +95,21 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
 
   return (
     <div style={containerStyle}>
-      {title && <h2 className="text-2xl font-bold mb-6 text-center" style={titleStyle}>{title}</h2>}
+      {title && <h2 className={`text-2xl font-bold mb-6 ${getTitleAlignmentClass()}`} style={titleStyle}>{title}</h2>}
       <div className={`grid ${gridColsClass} ${gap}`}>
         {products.map((product, index) => {
+          const productCardStyle: React.CSSProperties = {
+            backgroundColor: productCardBackgroundColor,
+          };
+          const productNameStyle: React.CSSProperties = {
+            color: productNameColor,
+          };
+          const productPriceStyle: React.CSSProperties = {
+            color: productPriceColor,
+          };
+
           const productContent = (
-            <div className="border rounded-lg p-4 shadow-lg flex flex-col h-full">
+            <div className="border rounded-lg p-4 shadow-lg flex flex-col h-full" style={productCardStyle}>
               {product.imageUrl && (
                 <div className="relative w-full h-48 mb-4">
                   <Image 
@@ -92,8 +121,8 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
                   />
                 </div>
               )}
-              <h3 className="text-lg font-semibold mb-1 flex-grow">{product.name || 'Product Name'}</h3>
-              <p className="text-gray-700 mb-2">{product.price || '$0.00'}</p>
+              <h3 className="text-lg font-semibold mb-1 flex-grow" style={productNameStyle}>{product.name || 'Product Name'}</h3>
+              <p className="mb-2" style={productPriceStyle}>{product.price || '$0.00'}</p>
             </div>
           );
 

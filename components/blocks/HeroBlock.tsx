@@ -29,6 +29,12 @@ export interface HeroBlockProps {
     marginBottom?: number;
     marginLeft?: number;
   };
+  // New alignment and sizing props
+  contentHorizontalAlign?: 'left' | 'center' | 'right';
+  contentVerticalAlign?: 'start' | 'center' | 'end';
+  minHeightValue?: number; // in pixels
+  titleFontSize?: string; // e.g., 'text-3xl', '48px'
+  subtitleFontSize?: string; // e.g., 'text-lg', '20px'
 }
 
 const HeroBlock: React.FC<HeroBlockProps> = ({
@@ -49,6 +55,12 @@ const HeroBlock: React.FC<HeroBlockProps> = ({
   subtitleFontFamily = 'system-default',
   padding = { paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 },
   margin = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 },
+  // New defaults
+  contentHorizontalAlign = 'center',
+  contentVerticalAlign = 'center',
+  minHeightValue = 300,
+  titleFontSize = 'text-4xl',
+  subtitleFontSize = 'text-xl',
 }) => {
     const containerStyle: React.CSSProperties = {
     backgroundColor: !imageUrl ? backgroundColor : undefined,
@@ -107,10 +119,35 @@ const HeroBlock: React.FC<HeroBlockProps> = ({
     return fontFamilyValue;
   };
 
+  // Helper for vertical alignment class
+  const getVerticalAlignClass = () => {
+    switch (contentVerticalAlign) {
+      case 'start': return 'justify-start';
+      case 'end': return 'justify-end';
+      case 'center':
+      default: return 'justify-center';
+    }
+  };
+
+  // Helper for horizontal text alignment class
+  const getTextHorizontalAlignClass = () => {
+    switch (contentHorizontalAlign) {
+      case 'left': return 'text-left';
+      case 'right': return 'text-right';
+      case 'center':
+      default: return 'text-center';
+    }
+  };
+
+  const effectiveContainerStyle: React.CSSProperties = {
+    ...containerStyle, // Spread existing styles from original containerStyle
+    minHeight: `${minHeightValue}px`,
+  };
+
   return (
     <div 
-      className="relative text-center min-h-[300px] flex flex-col justify-center items-center overflow-hidden"
-      style={containerStyle}
+      className={`relative flex flex-col items-center overflow-hidden ${getVerticalAlignClass()}`}
+      style={effectiveContainerStyle}
     >
       {imageUrl && (
         <div 
@@ -121,15 +158,15 @@ const HeroBlock: React.FC<HeroBlockProps> = ({
       {imageUrl && imageOverlay !== 'none' && (
         <div style={overlayStyle} />
       )}
-      <div className="relative z-10">
+      <div className={`relative z-10 w-full px-4 md:px-8 ${getTextHorizontalAlignClass()}`}>
         <h1 
-          className="text-4xl font-bold mb-4"
+          className={`${titleFontSize} font-bold mb-4`}
           style={{ color: titleTextColor, fontFamily: getFontFamily(titleFontFamily) }}
         >
           {title}
         </h1>
         <p 
-          className="text-xl mb-6"
+          className={`${subtitleFontSize} mb-6`}
           style={{ color: subtitleTextColor, fontFamily: getFontFamily(subtitleFontFamily) }}
         >
           {subtitle}

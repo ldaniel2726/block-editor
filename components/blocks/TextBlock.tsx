@@ -20,6 +20,9 @@ export interface TextBlockProps {
     marginBottom?: number;
     marginLeft?: number;
   };
+  // New text styling props
+  lineHeight?: string | number;
+  fontWeight?: 'normal' | 'bold' | 'light' | 'bolder' | 'lighter' | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 }
 
 const TextBlock: React.FC<TextBlockProps> = ({
@@ -32,6 +35,9 @@ const TextBlock: React.FC<TextBlockProps> = ({
   contentFontFamily = 'system-default',
   padding = { paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0 },
   margin = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 },
+  // New defaults
+  lineHeight = 'normal', // Default line height
+  fontWeight = 'normal', // Default font weight
 }) => {
   // Combine Tailwind classes for alignment and maxWidth
   // textColor, fontSizeNumeric, and blockBackgroundColor will be applied via inline style for precision
@@ -49,6 +55,8 @@ const TextBlock: React.FC<TextBlockProps> = ({
     fontSize: `${fontSizeNumeric}px`,
     backgroundColor: blockBackgroundColor,
     fontFamily: getFontFamily(contentFontFamily),
+    lineHeight: lineHeight,
+    fontWeight: fontWeight,
     paddingTop: padding?.paddingTop ? `${padding.paddingTop}px` : undefined,
     paddingRight: padding?.paddingRight ? `${padding.paddingRight}px` : undefined,
     paddingBottom: padding?.paddingBottom ? `${padding.paddingBottom}px` : undefined,

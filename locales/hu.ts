@@ -178,4 +178,44 @@ export const hu = {
   // Repeater controls
   addItem: "Elem hozzáadása",
   removeItem: "Elem eltávolítása",
+
+  // Added for HeroBlock new properties
+  heroFieldTitleFontSize: "Title Font Size",
+  heroFieldTitleFontSizeDescription: "Set title font size (Tailwind or px).",
+  heroFieldSubtitleFontSize: "Subtitle Font Size",
+  heroFieldSubtitleFontSizeDescription: "Set subtitle font size (Tailwind or px).",
+  heroFieldMinHeightValue: "Min Height (px)",
+  heroFieldMinHeightValueDescription: "Minimum height of the hero block in pixels.",
+  heroFieldContentHorizontalAlign: "Content Horizontal Align",
+  heroFieldContentHorizontalAlignDescription: "Horizontal alignment of the text content.",
+  heroFieldContentVerticalAlign: "Content Vertical Align",
+  heroFieldContentVerticalAlignDescription: "Vertical alignment of the content block.",
+  alignTop: "Top",
+  alignMiddle: "Middle",
+  alignBottom: "Bottom",
+
+  // Added for TextBlock new properties
+  textFieldLineHeight: "Line Height",
+  textFieldLineHeightDescription: "Set the line height (e.g., 1.5, 2, normal).",
+  textFieldFontWeight: "Font Weight",
+  textFieldFontWeightDescription: "Set the font weight of the text.",
+  fontWeightThin: "Thin (100)",
+  fontWeightExtraLight: "Extra Light (200)",
+  fontWeightLight: "Light (300)",
+  fontWeightNormalLabel: "Normal (400)",
+  fontWeightMedium: "Medium (500)",
+  fontWeightSemiBold: "Semi-Bold (600)",
+  fontWeightBoldLabel: "Bold (700)",
+  fontWeightExtraBold: "Extra Bold (800)",
+  fontWeightBlack: "Black (900)",
+
+  // Added for ProductGridBlock new properties
+  productGridFieldTitleAlignment: "Title Alignment",
+  productGridFieldTitleAlignmentDescription: "Alignment of the block title.",
+  productGridFieldProductCardBackgroundColor: "Product Card BG Color",
+  productGridFieldProductCardBackgroundColorDescription: "Background color for individual product cards.",
+  productGridFieldProductNameColor: "Product Name Color",
+  productGridFieldProductNameColorDescription: "Text color for product names.",
+  productGridFieldProductPriceColor: "Product Price Color",
+  productGridFieldProductPriceColorDescription: "Text color for product prices.",
 };
