@@ -122,7 +122,7 @@ const PropertiesPanel: React.FC = () => {
               min={itemField.type === 'number' ? itemField.min : undefined}
               step={itemField.type === 'number' ? itemField.step : undefined}
               onChange={(e) => handleRepeaterItemChange(repeaterFieldName, itemIndex, itemFieldName, itemField.type === 'number' ? parseFloat(e.target.value) || 0 : e.target.value)}
-              className={`mt-0.5 block w-full border border-zinc-500 rounded-md shadow-sm focus:outline-none focus:ring-green-600 focus:border-green-600 sm:text-sm bg-zinc-700 text-gray-100 ${itemField.type === 'color' ? 'h-10 py-[3px] px-[5px]' : 'px-2 py-1'}`}
+              className="mt-0.5 block w-full border border-zinc-500 rounded-md shadow-sm focus:outline-none focus:ring-green-600 focus:border-green-600 sm:text-sm bg-zinc-700 text-gray-100 px-2 py-1"
               placeholder={itemField.placeholder}
             />
           </div>
