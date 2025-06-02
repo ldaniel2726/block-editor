@@ -6,6 +6,7 @@ export const hu = {
   blockNameHero: "Banner Szakasz",
   blockNameText: "Szöveges Tartalom",
   blockNameProductGrid: "Termékrács",
+  blockNameGrid: "Rács Elrendezés", // Added for GridBlock
 
   // Field Labels - Hero Block
   heroFieldTitle: "Cím",
@@ -38,6 +39,12 @@ export const hu = {
   productGridFieldColumns3: "3 Oszlop",
   productGridFieldColumns4: "4 Oszlop",
   productGridFieldGap: "Térköz az elemek között",
+
+  // Field Labels - Grid Block
+  gridFieldColumns: "Oszlopok",
+  gridFieldGap: "Térköz (px)",
+  gridFieldVerticalAlign: "Függőleges Igazítás",
+  gridFieldHorizontalAlign: "Vízszintes Igazítás",
   // PropertiesPanel.tsx
   properties: "Tulajdonságok",
   selectBlockToEdit: "Válassz ki egy blokkot a szerkesztéshez.",
@@ -193,6 +200,10 @@ export const hu = {
   alignTop: "Top",
   alignMiddle: "Middle",
   alignBottom: "Bottom",
+  alignLeft: "Balra", // Added for general use
+  alignCenter: "Középre", // Added for general use
+  alignRight: "Jobbra", // Added for general use
+  alignStretch: "Nyújtás", // Added for GridBlock horizontalAlign option
 
   // Added for TextBlock new properties
   textFieldLineHeight: "Line Height",

@@ -4,8 +4,9 @@ import dynamic from 'next/dynamic';
 import { HeroBlockProps } from '@/components/blocks/HeroBlock';
 import { TextBlockProps } from '@/components/blocks/TextBlock';
 import { ProductGridBlockProps } from '@/components/blocks/ProductGridBlock';
+import { GridBlockProps } from '@/components/blocks/GridBlock'; // Added import for GridBlockProps
 import { hu } from '@/locales/hu';
-import { Package, LayoutGrid, Pilcrow } from 'lucide-react'; // Example icons, removed Type and ImageIcon
+import { Package, LayoutGrid, Pilcrow, LayoutDashboard } from 'lucide-react'; // Added LayoutDashboard icon // Example icons, removed Type and ImageIcon
 
 // Dynamically import block components to enable code splitting for the editor
 // Adding a simple loading state for dynamic imports
@@ -28,6 +29,7 @@ const LoadingComponent = () => <div className="p-4 text-center text-gray-500">Lo
 const HeroBlock: React.ComponentType<HeroBlockProps> = dynamic(() => import('@/components/blocks/HeroBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
 const TextBlock: React.ComponentType<TextBlockProps> = dynamic(() => import('@/components/blocks/TextBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
 const ProductGridBlock: React.ComponentType<ProductGridBlockProps> = dynamic(() => import('@/components/blocks/ProductGridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const GridBlock: React.ComponentType<GridBlockProps> = dynamic(() => import('@/components/blocks/GridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> }); // Corrected GridBlock dynamic import type
 
 // Base properties for all field definitions
 interface BaseFieldDefinition {
@@ -89,6 +91,7 @@ export const blockConfig: {
   hero: BlockConfig<HeroBlockProps>;
   text: BlockConfig<TextBlockProps>;
   productGrid: BlockConfig<ProductGridBlockProps>;
+  grid: BlockConfig<GridBlockProps>; // Added GridBlock to config type
 } = {
   hero: {
     id: 'hero',
@@ -376,6 +379,53 @@ export const blockConfig: {
   // image: { ... },
   // videoEmbed: { ... },
   // customHtml: { ... }
+  grid: {
+    id: 'grid',
+    name: hu.blockNameGrid,
+    icon: LayoutDashboard,
+    category: 'Layout',
+    render: GridBlock,
+    fields: {
+      columns: { 
+        type: 'number', 
+        label: hu.gridFieldColumns, 
+        defaultValue: 2, 
+        min: 1, 
+        max: 12, 
+        step: 1 
+      },
+      gap: { 
+        type: 'number', 
+        label: hu.gridFieldGap, 
+        defaultValue: 16, 
+        min: 0, 
+        step: 1 
+      },
+      verticalAlign: {
+        type: 'select',
+        label: hu.gridFieldVerticalAlign,
+        defaultValue: 'start',
+        options: [
+          { label: hu.alignTop, value: 'start' },
+          { label: hu.alignMiddle, value: 'center' },
+          { label: hu.alignBottom, value: 'end' },
+        ],
+      },
+      horizontalAlign: {
+        type: 'select',
+        label: hu.gridFieldHorizontalAlign,
+        defaultValue: 'stretch',
+        options: [
+          { label: hu.alignLeft, value: 'start' }, // Assuming hu.alignLeft exists
+          { label: hu.alignCenter, value: 'center' }, // Assuming hu.alignCenter exists
+          { label: hu.alignRight, value: 'end' }, // Assuming hu.alignRight exists
+          { label: hu.alignStretch, value: 'stretch' },
+        ],
+      },
+      // childBlockIds is managed internally, not directly edited as a field here
+      // It's part of GridBlockProps for the component's logic
+    },
+  },
 };
 
 // Helper function to get a specific block's config

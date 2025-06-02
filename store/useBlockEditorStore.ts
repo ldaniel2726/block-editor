@@ -1,7 +1,7 @@
 import { create, StateCreator } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 // Import the actual blockConfig object and necessary types
-import { blockConfig, type BlockConfig, type FieldDefinition } from '@/blockConfig'; 
+import { blockConfig, type BlockConfig } from '@/blockConfig'; 
 import { produce } from 'immer';
 
 // Generate a unique ID for blocks
@@ -14,6 +14,7 @@ export interface BlockInstance {
   id: string;
   type: BlockType; // Use the strongly-typed BlockType
   props: Record<string, any>; // This remains 'any' for now
+  parentId?: string; // ID of the parent GridBlock, if any
 }
 
 interface BlockEditorState {
@@ -49,10 +50,18 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
       defaultProps[fieldName] = config.fields[fieldName].defaultValue;
     }
 
+    // Ensure GridBlock has childBlockIds initialized
+    if (type === 'grid') {
+      if (!defaultProps.childBlockIds) { // Check if not already set by defaults (though it's not a field)
+        defaultProps.childBlockIds = [];
+      }
+    }
+
     const newBlock: BlockInstance = {
       id: generateId(),
       type,
       props: defaultProps,
+      parentId: undefined, // Initialize parentId
     };
 
     set(produce((state: BlockEditorState) => {

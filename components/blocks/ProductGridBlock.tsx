@@ -56,7 +56,6 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
     { id: 'prod_3', name: 'Mechanical Keyboard', imageUrl: 'https://via.placeholder.com/300x300/999999/FFFFFF?Text=Product+3', price: '$129.99', linkUrl: '#' },
   ],
 }) => {
-  console.log(`ProductGridBlock: Received columns prop:`, columns, typeof columns);
   // Dynamically create the grid columns class. Tailwind's JIT compiler can handle this.
   const gridColsClass = `grid-cols-${columns}`;
 
