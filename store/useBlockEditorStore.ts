@@ -13,6 +13,7 @@ export type BlockType = keyof typeof blockConfig;
 export interface BlockInstance {
   id: string;
   type: BlockType; // Use the strongly-typed BlockType
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   props: Record<string, any>; // This remains 'any' for now
   parentId?: string; // ID of the parent GridBlock, if any
 }
@@ -25,6 +26,7 @@ interface BlockEditorState {
   // Actions
   setPageSlug: (slug: string) => void;
   addBlock: (type: BlockType, insertAtIndex?: number) => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   updateBlockProps: (id: string, newProps: Record<string, any>) => void; // newProps remains 'any'
   selectBlock: (id: string | null) => void;
   removeBlock: (id: string) => void;
@@ -43,6 +45,7 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
     const config = blockConfig[type]; // No cast needed, type is BlockType
     // config will be correctly typed BlockConfig<SpecificProps> based on type
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const defaultProps: Record<string, any> = {};
     for (const fieldName in config.fields) {
       // fieldName is a key of config.fields
@@ -74,6 +77,7 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
     }));
   },
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   updateBlockProps: (id: string, newProps: Record<string, any>) => {
     console.log(`useBlockEditorStore: Updating block '${id}' with props:`, newProps);
     set(produce((state: BlockEditorState) => {
@@ -129,6 +133,7 @@ export const useBlockEditorStore = create<BlockEditorState>()(
 );
 
 // Helper to get block config (ensuring it's typed if found)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getBlockConfigByType = (type: BlockType): BlockConfig<any> | undefined => {
   // type is BlockType, so blockConfig[type] is correctly typed.
   // We use BlockConfig<any> as a general return type here for simplicity.
