@@ -1,4 +1,5 @@
 import React from 'react';
+import { BlockComponentProps } from '@/blockConfig';
 
 export interface TextBlockProps {
   content?: string;
@@ -25,7 +26,12 @@ export interface TextBlockProps {
   fontWeight?: 'normal' | 'bold' | 'light' | 'bolder' | 'lighter' | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 }
 
-const TextBlock: React.FC<TextBlockProps> = ({
+const TextBlock: React.FC<TextBlockProps & BlockComponentProps> = ({
+  // From BlockComponentProps
+  blockId,
+  isSelected,
+
+  // From TextBlockProps
   content = '<p>This is a sample text block.</p>',
   alignment = 'left',
   fontSizeNumeric = 16, // Default from blockConfig
@@ -39,6 +45,12 @@ const TextBlock: React.FC<TextBlockProps> = ({
   lineHeight = 'normal', // Default line height
   fontWeight = 'normal', // Default font weight
 }) => {
+  const selectionStyle: React.CSSProperties = isSelected
+    ? {
+        border: '2px dashed #7c3aed', // Using a distinct color for selection
+        boxSizing: 'border-box',
+      }
+    : {};
   // Combine Tailwind classes for alignment and maxWidth
   // textColor, fontSizeNumeric, and blockBackgroundColor will be applied via inline style for precision
   const combinedClasses = `text-${alignment} ${maxWidth} break-words`;
@@ -50,7 +62,7 @@ const TextBlock: React.FC<TextBlockProps> = ({
     return fontFamilyValue;
   };
 
-  const style: React.CSSProperties = {
+  const baseStyle: React.CSSProperties = {
     color: textColor,
     fontSize: `${fontSizeNumeric}px`,
     backgroundColor: blockBackgroundColor,
@@ -69,8 +81,18 @@ const TextBlock: React.FC<TextBlockProps> = ({
 
   // IMPORTANT: Ensure 'content' is sanitized if it comes from user input to prevent XSS.
   // For now, we'll render it directly.
+  const finalStyle = { ...baseStyle, ...selectionStyle };
+
+  // IMPORTANT: Ensure 'content' is sanitized if it comes from user input to prevent XSS.
+  // For now, we'll render it directly.
   return (
-    <div className={combinedClasses} style={style} dangerouslySetInnerHTML={{ __html: content }} />
+    <div 
+      data-block-id={blockId} 
+      data-block-type="text"
+      className={combinedClasses} 
+      style={finalStyle} 
+      dangerouslySetInnerHTML={{ __html: content }} 
+    />
   );
 };
 

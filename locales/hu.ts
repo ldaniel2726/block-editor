@@ -229,4 +229,44 @@ export const hu = {
   productGridFieldProductNameColorDescription: "Text color for product names.",
   productGridFieldProductPriceColor: "Product Price Color",
   productGridFieldProductPriceColorDescription: "Text color for product prices.",
+
+  // Block Names - New Layout Blocks
+  blockNameColumns: "Columns",
+  blockNameContainer: "Container",
+  blockNameSpacer: "Spacer",
+  blockNameDivider: "Divider",
+
+  // Field Labels - Columns Block
+  columnsFieldCount: "Number of Columns",
+  columnsFieldGap: "Gap (px)",
+  columnsFieldVerticalAlign: "Vertical Align",
+
+  // Field Labels - Container Block
+  containerFieldBackgroundGroup: "Background",
+  containerFieldBackgroundColor: "Background Color",
+  containerFieldBackgroundImageUrl: "Background Image URL",
+  containerFieldBackgroundSize: "Background Size",
+  containerFieldBackgroundPosition: "Background Position",
+  containerFieldBackgroundRepeat: "Background Repeat",
+  containerFieldPaddingGroup: "Padding (px)",
+  // paddingTop, paddingBottom, paddingLeft, paddingRight are shared, using fieldPaddingTop etc.
+  containerFieldSizingGroup: "Sizing & Alignment",
+  containerFieldMaxWidth: "Max Width",
+  containerFieldMinHeight: "Min Height",
+  containerFieldVerticalAlign: "Content Vertical Align",
+  containerFieldHorizontalAlign: "Content Horizontal Align",
+  containerNoChildren: "Üres tároló. Húzz ide blokkokat.", // Updated for drag-and-drop context
+  columnsNoChildren: "Üres oszlopok. Húzz ide blokkokat.", // Added
+  editorIsEmpty: "A szerkesztő üres. Adj hozzá blokkokat a kezdéshez!", // Added
+
+  // Field Labels - Spacer Block
+  spacerFieldHeight: "Height (px)",
+
+  // Field Labels - Divider Block
+  dividerFieldColor: "Color",
+  dividerFieldThickness: "Thickness (px)",
+  dividerFieldStyle: "Style",
+  dividerFieldWidth: "Width",
+  dividerFieldMarginTop: "Margin Top (px)",
+  dividerFieldMarginBottom: "Margin Bottom (px)"
 };

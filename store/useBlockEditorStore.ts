@@ -45,25 +45,12 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
     const config = blockConfig[type]; // No cast needed, type is BlockType
     // config will be correctly typed BlockConfig<SpecificProps> based on type
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const defaultProps: Record<string, any> = {};
-    for (const fieldName in config.fields) {
-      // fieldName is a key of config.fields
-      // The type of config.fields[fieldName] is FieldDefinition
-      defaultProps[fieldName] = config.fields[fieldName].defaultValue;
-    }
-
-    // Ensure GridBlock has childBlockIds initialized
-    if (type === 'grid') {
-      if (!defaultProps.childBlockIds) { // Check if not already set by defaults (though it's not a field)
-        defaultProps.childBlockIds = [];
-      }
-    }
-
     const newBlock: BlockInstance = {
       id: generateId(),
       type,
-      props: defaultProps,
+      // Use the defaultProps from the block's configuration directly.
+      // This ensures all defaults, including non-field ones like childBlockIds, are set.
+      props: { ...(config.defaultProps || {}) }, 
       parentId: undefined, // Initialize parentId
     };
 

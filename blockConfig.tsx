@@ -5,8 +5,12 @@ import { HeroBlockProps } from '@/components/blocks/HeroBlock';
 import { TextBlockProps } from '@/components/blocks/TextBlock';
 import { ProductGridBlockProps } from '@/components/blocks/ProductGridBlock';
 import { GridBlockProps } from '@/components/blocks/GridBlock'; // Added import for GridBlockProps
+import { ColumnsBlockProps } from '@/components/blocks/ColumnsBlock';
+import { ContainerBlockProps } from '@/components/blocks/ContainerBlock';
+import { SpacerBlockProps } from '@/components/blocks/SpacerBlock';
+import { DividerBlockProps } from '@/components/blocks/DividerBlock';
 import { hu } from '@/locales/hu';
-import { Package, LayoutGrid, Pilcrow, LayoutDashboard } from 'lucide-react'; // Added LayoutDashboard icon // Example icons, removed Type and ImageIcon
+import { Package, LayoutGrid, Pilcrow, LayoutDashboard, Columns, Box, ArrowDownUp, Minus as MinusIcon } from 'lucide-react'; // Added LayoutDashboard icon // Example icons, removed Type and ImageIcon
 
 // Dynamically import block components to enable code splitting for the editor
 // Adding a simple loading state for dynamic imports
@@ -26,10 +30,14 @@ const fontOptions = [
 const defaultFontFamily = 'system-default';
 const LoadingComponent = () => <div className="p-4 text-center text-gray-500">Loading block...</div>;
 
-const HeroBlock: React.ComponentType<HeroBlockProps> = dynamic(() => import('@/components/blocks/HeroBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
-const TextBlock: React.ComponentType<TextBlockProps> = dynamic(() => import('@/components/blocks/TextBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
-const ProductGridBlock: React.ComponentType<ProductGridBlockProps> = dynamic(() => import('@/components/blocks/ProductGridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
-const GridBlock: React.ComponentType<GridBlockProps> = dynamic(() => import('@/components/blocks/GridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> }); // Corrected GridBlock dynamic import type
+const HeroBlock: React.ComponentType<HeroBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/HeroBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const TextBlock: React.ComponentType<TextBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/TextBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const ProductGridBlock: React.ComponentType<ProductGridBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/ProductGridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const GridBlock: React.ComponentType<GridBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/GridBlock'), { loading: (): React.ReactNode => <LoadingComponent /> }); // Corrected GridBlock dynamic import type
+const ColumnsBlock: React.ComponentType<ColumnsBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/ColumnsBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const ContainerBlock: React.ComponentType<ContainerBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/ContainerBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const SpacerBlock: React.ComponentType<SpacerBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/SpacerBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
+const DividerBlock: React.ComponentType<DividerBlockProps & BlockComponentProps> = dynamic(() => import('@/components/blocks/DividerBlock'), { loading: (): React.ReactNode => <LoadingComponent /> });
 
 // Base properties for all field definitions
 interface BaseFieldDefinition {
@@ -78,11 +86,19 @@ export type FieldDefinition =
 // FieldType is derived from the union of all 'type' properties in FieldDefinition
 export type FieldType = FieldDefinition['type'];
 
-export interface BlockConfig<TProps> {
+// Props that every block component will receive from the editor
+export interface BlockComponentProps {
+  blockId: string;
+  isSelected: boolean;
+}
+
+export interface BlockConfig<TProps extends Record<string, any>> {
   id: string; // Unique identifier for the block type (e.g., 'hero-section')
   name: string; // User-friendly name for the block (e.g., "Hero Section")
-  render: React.ComponentType<TProps>; // Component to render the block with specific props
+  // Block components will receive their own TProps directly, plus BlockComponentProps (blockId, isSelected)
+  render: React.ComponentType<TProps & BlockComponentProps>; 
   fields: Record<string, FieldDefinition>; // Definitions for props editor
+  defaultProps?: Partial<TProps>; // Added defaultProps
   icon?: React.FC<React.SVGProps<SVGSVGElement>>; // Icon for the block selector in the UI
   category?: string; // Optional: for grouping blocks in the sidebar
 }
@@ -92,6 +108,10 @@ export const blockConfig: {
   text: BlockConfig<TextBlockProps>;
   productGrid: BlockConfig<ProductGridBlockProps>;
   grid: BlockConfig<GridBlockProps>; // Added GridBlock to config type
+  columns: BlockConfig<ColumnsBlockProps>;
+  container: BlockConfig<ContainerBlockProps>;
+  spacer: BlockConfig<SpacerBlockProps>;
+  divider: BlockConfig<DividerBlockProps>;
 } = {
   hero: {
     id: 'hero',
@@ -425,7 +445,101 @@ export const blockConfig: {
       // childBlockIds is managed internally, not directly edited as a field here
       // It's part of GridBlockProps for the component's logic
     },
+  }, // End of grid block
+
+  // New Layout Blocks
+  columns: {
+    id: 'columns',
+    name: hu.blockNameColumns || 'Columns',
+    icon: Columns,
+    category: 'Layout',
+    render: ColumnsBlock,
+    fields: {
+      columns: { type: 'number', label: hu.columnsFieldCount || 'Number of Columns', defaultValue: 2, min: 1, max: 6, step: 1 },
+      gap: { type: 'number', label: hu.columnsFieldGap || 'Gap (px)', defaultValue: 16, min: 0, step: 1 },
+      verticalAlign: {
+        type: 'select',
+        label: hu.columnsFieldVerticalAlign || 'Vertical Align',
+        defaultValue: 'start',
+        options: [
+          { label: hu.alignTop || 'Top', value: 'start' },
+          { label: hu.alignMiddle || 'Middle', value: 'center' },
+          { label: hu.alignBottom || 'Bottom', value: 'end' },
+          { label: hu.alignStretch || 'Stretch', value: 'stretch' },
+        ],
+      },
+    },
+    defaultProps: { childBlockIds: [] },
   },
+
+  container: {
+    id: 'container',
+    name: hu.blockNameContainer || 'Container',
+    icon: Box,
+    category: 'Layout',
+    render: ContainerBlock,
+    fields: {
+      background: {
+        type: 'group',
+        label: hu.containerFieldBackgroundGroup || 'Background',
+        fields: {
+          backgroundColor: { type: 'color', label: hu.containerFieldBackgroundColor || 'Background Color', defaultValue: 'transparent' },
+          backgroundImageUrl: { type: 'image', label: hu.containerFieldBackgroundImageUrl || 'Background Image URL', defaultValue: '', placeholder: 'https://example.com/image.jpg' },
+          backgroundSize: { type: 'select', label: hu.containerFieldBackgroundSize || 'Background Size', defaultValue: 'cover', options: [ { label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }, { label: 'Auto', value: 'auto' } ] },
+          backgroundPosition: { type: 'text', label: hu.containerFieldBackgroundPosition || 'Background Position', defaultValue: 'center center', placeholder: 'e.g., center top' },
+          backgroundRepeat: { type: 'select', label: hu.containerFieldBackgroundRepeat || 'Background Repeat', defaultValue: 'no-repeat', options: [ { label: 'No Repeat', value: 'no-repeat' }, { label: 'Repeat', value: 'repeat' }, { label: 'Repeat X', value: 'repeat-x' }, { label: 'Repeat Y', value: 'repeat-y' } ] },
+        }
+      },
+      padding: {
+        type: 'group',
+        label: hu.containerFieldPaddingGroup || 'Padding (px)',
+        fields: {
+          paddingTop: { type: 'number', label: hu.fieldPaddingTop || 'Top', defaultValue: 16, min: 0, step: 1 },
+          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom || 'Bottom', defaultValue: 16, min: 0, step: 1 },
+          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft || 'Left', defaultValue: 16, min: 0, step: 1 },
+          paddingRight: { type: 'number', label: hu.fieldPaddingRight || 'Right', defaultValue: 16, min: 0, step: 1 },
+        }
+      },
+      sizing: {
+        type: 'group',
+        label: hu.containerFieldSizingGroup || 'Sizing & Alignment',
+        fields: {
+          maxWidth: { type: 'text', label: hu.containerFieldMaxWidth || 'Max Width', defaultValue: '100%', placeholder: 'e.g., 1200px or 100%' },
+          minHeight: { type: 'text', label: hu.containerFieldMinHeight || 'Min Height', defaultValue: 'auto', placeholder: 'e.g., 300px or auto' },
+          verticalAlign: { type: 'select', label: hu.containerFieldVerticalAlign || 'Content Vertical Align', defaultValue: 'start', options: [ { label: hu.alignTop || 'Top', value: 'start' }, { label: hu.alignMiddle || 'Middle', value: 'center' }, { label: hu.alignBottom || 'Bottom', value: 'end' } ] },
+          horizontalAlign: { type: 'select', label: hu.containerFieldHorizontalAlign || 'Content Horizontal Align', defaultValue: 'stretch', options: [ { label: hu.alignLeft || 'Left', value: 'start' }, { label: hu.alignCenter || 'Center', value: 'center' }, { label: hu.alignRight || 'Right', value: 'end' }, { label: hu.alignStretch || 'Stretch', value: 'stretch' } ] },
+        }
+      },
+    },
+    defaultProps: { childBlockIds: [] },
+  },
+
+  spacer: {
+    id: 'spacer',
+    name: hu.blockNameSpacer || 'Spacer',
+    icon: ArrowDownUp,
+    category: 'Layout',
+    render: SpacerBlock,
+    fields: {
+      height: { type: 'number', label: hu.spacerFieldHeight || 'Height (px)', defaultValue: 20, min: 1, step: 1 },
+    },
+  },
+
+  divider: {
+    id: 'divider',
+    name: hu.blockNameDivider || 'Divider',
+    icon: MinusIcon,
+    category: 'Layout',
+    render: DividerBlock,
+    fields: {
+      color: { type: 'color', label: hu.dividerFieldColor || 'Color', defaultValue: '#cccccc' },
+      thickness: { type: 'number', label: hu.dividerFieldThickness || 'Thickness (px)', defaultValue: 1, min: 1, step: 1 },
+      style: { type: 'select', label: hu.dividerFieldStyle || 'Style', defaultValue: 'solid', options: [ { label: 'Solid', value: 'solid' }, { label: 'Dashed', value: 'dashed' }, { label: 'Dotted', value: 'dotted' } ] },
+      width: { type: 'text', label: hu.dividerFieldWidth || 'Width', defaultValue: '100%', placeholder: 'e.g., 50% or 100px' },
+      marginTop: { type: 'number', label: hu.dividerFieldMarginTop || 'Margin Top (px)', defaultValue: 16, min: 0, step: 1 },
+      marginBottom: { type: 'number', label: hu.dividerFieldMarginBottom || 'Margin Bottom (px)', defaultValue: 16, min: 0, step: 1 },
+    },
+  }
 };
 
 // Helper function to get a specific block's config

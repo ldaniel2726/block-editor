@@ -1,4 +1,5 @@
 import React from 'react';
+import { BlockComponentProps } from '@/blockConfig';
 // BlockInstance and getBlockConfigByType are no longer directly used here.
 // If specific types are needed from the store in the future, they can be re-imported.
 
@@ -12,14 +13,18 @@ export interface GridBlockProps {
   children?: React.ReactNode; // Rendered child components, passed by EditorCanvas
 }
 
-const GridBlock: React.FC<GridBlockProps> = ({ 
-  id, 
+const GridBlock: React.FC<GridBlockProps & BlockComponentProps> = ({ 
+  // GridBlockProps (id is part of these, but we'll use blockId from BlockComponentProps for consistency)
   columns = 2,
   gap = 16, 
   verticalAlign = 'start',
   horizontalAlign = 'stretch',
   childBlockIds = [],
-  children // Rendered children passed from EditorCanvas
+  children, // Rendered children passed from EditorCanvas
+
+  // BlockComponentProps
+  blockId, // Use this for data-block-id
+  isSelected
 }) => {
   // In a real scenario, we'd fetch the actual child BlockInstance objects using their IDs
   // from the global block store (useBlockEditorStore)
@@ -35,11 +40,12 @@ const GridBlock: React.FC<GridBlockProps> = ({
     justifyItems: horizontalAlign,
     padding: `${gap / 2}px`, // Add some padding for visual clarity
     minHeight: '100px', // Ensure the grid has some height even when empty in editor
-    border: '1px dashed #ccc', // Visual aid for the editor
+    border: isSelected ? '2px dashed #7c3aed' : '1px dashed #ccc', // Conditional border for selection
+    boxSizing: 'border-box', // Ensure border doesn't change element size
   };
 
   return (
-    <div style={gridStyle} data-block-id={id} data-block-type="GridBlock">
+    <div style={gridStyle} data-block-id={blockId} data-block-type="grid">
       {children}
       {!children && childBlockIds.length === 0 && (
         <div 

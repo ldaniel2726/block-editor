@@ -1,4 +1,5 @@
 import React from 'react';
+import { BlockComponentProps } from '@/blockConfig';
 
 export interface HeroBlockProps {
   title?: string;
@@ -37,7 +38,12 @@ export interface HeroBlockProps {
   subtitleFontSize?: string; // e.g., 'text-lg', '20px'
 }
 
-const HeroBlock: React.FC<HeroBlockProps> = ({
+const HeroBlock: React.FC<HeroBlockProps & BlockComponentProps> = ({
+  // From BlockComponentProps
+  blockId,
+  isSelected,
+
+  // From HeroBlockProps
   title = 'Amazing Hero Title',
   subtitle = 'Discover the future of block editing.',
   imageUrl,
@@ -62,6 +68,12 @@ const HeroBlock: React.FC<HeroBlockProps> = ({
   titleFontSize = 'text-4xl',
   subtitleFontSize = 'text-xl',
 }) => {
+  const selectionStyle: React.CSSProperties = isSelected
+    ? {
+        border: '2px dashed #7c3aed',
+        boxSizing: 'border-box',
+      }
+    : {};
     const containerStyle: React.CSSProperties = {
     backgroundColor: !imageUrl ? backgroundColor : undefined,
     paddingTop: padding?.paddingTop ? `${padding.paddingTop}px` : undefined,
@@ -146,8 +158,10 @@ const HeroBlock: React.FC<HeroBlockProps> = ({
 
   return (
     <div 
+      data-block-id={blockId}
+      data-block-type="hero"
       className={`relative flex flex-col items-center overflow-hidden ${getVerticalAlignClass()}`}
-      style={effectiveContainerStyle}
+      style={{ ...effectiveContainerStyle, ...selectionStyle }}
     >
       {imageUrl && (
         <div 

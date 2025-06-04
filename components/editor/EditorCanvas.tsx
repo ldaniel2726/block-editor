@@ -1,15 +1,24 @@
 import React from 'react';
 import { useBlockEditorStore, BlockInstance, getBlockConfigByType } from '@/store/useBlockEditorStore';
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
-import { DndContext, PointerSensor, useSensor, useSensors, DragEndEvent, DragStartEvent, DragOverlay, rectIntersection } from '@dnd-kit/core';
-import { arrayMove, SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Trash2 } from 'lucide-react';
+import { DndContext, PointerSensor, useSensor, useSensors, DragEndEvent, DragStartEvent, DragOverlay, rectIntersection } from '@dnd-kit/core'; // Removed 'Active' import
+import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
+// CSS import removed as it's unused
+// GripVertical and Trash2 are now in SortableChildItem
+import SortableChildItem from './SortableChildItem';
+import Placeholder from './Placeholder'; // Corrected import
+import { DndDataType, PlaceholderInfo } from '@/types'; // Ensured path
+import { hu } from "@/locales/hu";
+// ScrollArea import removed as it's unused
 
-// SortableItem wrapper for each block
 // Component to render the content of the DragOverlay
-const ActiveDragOverlayContent: React.FC<{ block: BlockInstance }> = ({ block }) => {
-  console.log('[ActiveDragOverlayContent] Rendering for block:', JSON.stringify(block, null, 2)); // Added log
+// 'active' prop removed as it's unused in the component body
+const ActiveDragOverlayContent: React.FC<{ block: BlockInstance | null, dynamicStyle: React.CSSProperties }> = ({ block, dynamicStyle }) => {
+  if (!block) {
+    // If block is null, render nothing or a placeholder for the overlay
+    return null; 
+  }
+  console.log('[ActiveDragOverlayContent] Rendering for block:', JSON.stringify(block, null, 2));
   const blockConfig = getBlockConfigByType(block.type);
   if (!blockConfig) {
     return <div className="p-4 bg-red-100 border border-red-500 rounded shadow-lg">Unknown Block Type in Overlay</div>;
@@ -21,112 +30,25 @@ const ActiveDragOverlayContent: React.FC<{ block: BlockInstance }> = ({ block })
   return (
     <div 
       className="opacity-75 bg-white rounded shadow-xl p-2" 
-      style={{ cursor: 'grabbing' }}
+      style={{ cursor: 'grabbing', ...dynamicStyle, transition: 'transform 0.2s ease-out, box-shadow 0.2s ease-out' }}
     >
       <BlockComponent {...overlayProps} id={block.id} />
     </div>
   );
 };
 
-const SortableBlockItem: React.FC<{ block: BlockInstance }> = ({ block }) => {
-  const { isPreviewMode } = useEditorSettingsStore();
-  const { selectBlock, selectedBlockId, removeBlock } = useBlockEditorStore();
-  const blockConfig = getBlockConfigByType(block.type);
-
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
-    id: block.id,
-    data: {
-      blockId: block.id,
-      parentId: block.parentId,
-      isGridContainer: block.type === 'grid',
-      // We can add childBlockIds here if the item being dragged IS a grid, 
-      // though 'over.data' will be more relevant for the drop target grid.
-      childIds: block.type === 'grid' ? block.props.childBlockIds : undefined 
-    }
-  });
-
-  const baseStyle: React.CSSProperties = {
-    transition,
-    position: 'relative', // This should be fine as `style` is React.CSSProperties
-    cursor: isDragging ? 'grabbing' : 'grab',
-    border: selectedBlockId === block.id ? '2px solid #3b82f6' : isDragging ? '2px dashed #9ca3af' : '1px solid transparent',
-    padding: '4px', // Add some padding around the block content
-    margin: '2px 0', // Add some margin between sortable items
-    borderRadius: '4px',
-    backgroundColor: selectedBlockId === block.id ? '#eff6ff' : 'transparent', // Highlight if selected
-  };
-
-  const dynamicStyles: React.CSSProperties = {
-    ...transform ? { transform: CSS.Transform.toString(transform) } : {},
-    opacity: isDragging ? 0.5 : 1,
-  };
-
-  const combinedStyles = { ...baseStyle, ...dynamicStyles };
-
-  if (!blockConfig) {
-    // For unknown blocks, don't apply sortable attributes if in preview mode
-    return <div style={combinedStyles} ref={setNodeRef} {...(!isPreviewMode ? attributes : {})} className="border-red-500 p-4">Unknown block type: {block.type}</div>;
-  }
-
-  const BlockComponent = blockConfig.render;
-  const { blocks: allBlocks } = useBlockEditorStore.getState(); // Get all blocks for child resolution
-
-  let renderedChildren: React.ReactNode = null;
-  if (block.type === 'grid' && block.props.childBlockIds) {
-    const childBlocks = allBlocks.filter(b => block.props.childBlockIds.includes(b.id))
-                             .sort((a, b) => block.props.childBlockIds.indexOf(a.id) - block.props.childBlockIds.indexOf(b.id)); // Ensure order is maintained
-    renderedChildren = (
-      <SortableContext items={block.props.childBlockIds} strategy={verticalListSortingStrategy}>
-        {childBlocks.map(childBlock => <SortableBlockItem key={childBlock.id} block={childBlock} />)}
-      </SortableContext>
-    );
-  }
-
-  if (isPreviewMode) {
-    // In preview mode, GridBlock should also receive its children for rendering
-    return <BlockComponent {...block.props} id={block.id}>{renderedChildren}</BlockComponent>;
-  }
-
-  // Editor mode rendering (with wrapper, drag handle, controls)
-  return (
-    <div 
-      ref={setNodeRef} 
-      style={combinedStyles} 
-      {...attributes} 
-      onClick={(e) => { e.stopPropagation(); selectBlock(block.id); }} 
-      className={`bg-card shadow rounded relative group`}
-    >
-      {/* Drag Handle */}
-      <div 
-        {...listeners} 
-        className={`absolute top-0 left-0 p-2 cursor-grab z-50 bg-transparent transition-opacity ${selectedBlockId === block.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-      >
-        <GripVertical size={20} className="text-black" />
-      </div>
-      
-      {/* Block Controls (e.g., delete) */}
-      {(selectedBlockId === block.id || isDragging) && (
-        <div className="absolute top-1 right-1 z-10">
-          <button 
-            onClick={(e) => { e.stopPropagation(); removeBlock(block.id); }}
-            className="bg-destructive text-destructive-foreground p-1 rounded-full hover:bg-destructive/80 text-xs w-5 h-5 flex items-center justify-center"
-            aria-label="Delete block"
-          >
-            <Trash2 size={12} />
-          </button>
-        </div>
-      )}
-
-      <BlockComponent {...block.props} id={block.id}>{renderedChildren}</BlockComponent>
-    </div>
-  );
-};
-
 const EditorCanvas: React.FC = () => {
   const { deviceDimensions, isPreviewMode } = useEditorSettingsStore();
-  // Get all blocks from the store, and specific actions we'll need in handleDragEnd
-  const { blocks: allBlocksFromStore, selectBlock, updateBlockProps: storeUpdateBlockProps } = useBlockEditorStore();
+  const { 
+    blocks: allBlocksFromStore, 
+    selectBlock, 
+    updateBlockProps: storeUpdateBlockProps // This is used in handleDragEnd
+    // setBlocks removed as it's not used and doesn't exist on the store type
+  } = useBlockEditorStore();
   const [activeDraggedBlock, setActiveDraggedBlock] = React.useState<BlockInstance | null>(null);
+  const [overlayDepthStyle, setOverlayDepthStyle] = React.useState<React.CSSProperties>({});
+  const [placeholderInfo, setPlaceholderInfo] = React.useState<PlaceholderInfo | null>(null);
+  // activeDragStartEvent state removed as it's no longer used
 
   // Memoize top-level blocks for rendering to prevent unnecessary recalculations
   const topLevelBlocksToRender = React.useMemo(() => allBlocksFromStore.filter(b => !b.parentId), [allBlocksFromStore]);
@@ -143,18 +65,21 @@ const EditorCanvas: React.FC = () => {
 
   const handleDragStart = (event: DragStartEvent) => {
     const { active } = event;
-    console.log('[DragStart] Active ID:', active.id); // Added log
+    // setActiveDragStartEvent(event); // Removed as activeDragStartEvent state is removed
+    console.log('[DragStart] Active ID:', active.id);
     const block = allBlocksFromStore.find(b => b.id === active.id);
     if (block) {
-      console.log('[DragStart] Found block to drag:', JSON.stringify(block, null, 2)); // Added log
+      console.log('[DragStart] Found block to drag:', JSON.stringify(block, null, 2));
       setActiveDraggedBlock(block);
-      selectBlock(block.id); // Also select the block when dragging starts
+      selectBlock(block.id);
     } else {
-      console.warn('[DragStart] Block not found for active.id:', active.id); // Added log
+      console.warn('[DragStart] Block not found for active.id:', active.id);
     }
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
+    setPlaceholderInfo(null); // Clear placeholder on drag end
+    setOverlayDepthStyle({}); // Reset overlay style
     if (isPreviewMode) return;
     const { active, over } = event;
 
@@ -171,18 +96,18 @@ const EditorCanvas: React.FC = () => {
 
     // Extract custom data passed to useSortable
     // Note: active.data.current and over.data.current can be undefined if not a SortableBlockItem or if data wasn't set.
-    const activeData = active.data.current as { blockId: string, parentId?: string, isGridContainer?: boolean, childIds?: string[] } | undefined;
-    const overData = over.data.current as { blockId: string, parentId?: string, isGridContainer?: boolean, childIds?: string[] } | undefined;
+    const activeData = active.data.current as { blockId: string, parentId?: string, isParentContainer?: boolean, childIds?: string[] } | undefined;
+    const overData = over.data.current as { blockId: string, parentId?: string, isParentContainer?: boolean, childIds?: string[] } | undefined;
 
     console.log(`Explicit activeData.parentId: ${activeData?.parentId}, blockId: ${activeData?.blockId}`);
-    console.log(`Explicit overData.parentId: ${overData?.parentId}, blockId: ${overData?.blockId}, isGridContainer: ${overData?.isGridContainer}`);
+    console.log(`Explicit overData.parentId: ${overData?.parentId}, blockId: ${overData?.blockId}, isParentContainer: ${overData?.isParentContainer}`);
 
     // Fetch the latest global blocks state directly for manipulation
     const currentGlobalBlocks = useBlockEditorStore.getState().blocks;
 
     // Scenario 1: Reordering top-level blocks
-    console.log(`Scenario 1 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsGridContainer=${overData?.isGridContainer}`);
-    if (activeData && overData && !activeData.parentId && !overData.parentId && !overData.isGridContainer && activeId !== overId) {
+    console.log(`Scenario 1 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsParentContainer=${overData?.isParentContainer}`);
+    if (activeData && overData && !activeData.parentId && !overData.parentId && !overData.isParentContainer && activeId !== overId) {
       const currentTopLevelBlocks = currentGlobalBlocks.filter(b => !b.parentId);
       const oldIdx = currentTopLevelBlocks.findIndex(b => b.id === activeId);
       const newIdx = currentTopLevelBlocks.findIndex(b => b.id === overId);
@@ -202,7 +127,7 @@ const EditorCanvas: React.FC = () => {
       const parentId = activeData.parentId;
       const parentBlock = currentGlobalBlocks.find(b => b.id === parentId);
 
-      if (parentBlock && parentBlock.type === 'grid' && parentBlock.props.childBlockIds) {
+      if (parentBlock && ['grid', 'container', 'columns'].includes(parentBlock.type) && parentBlock.props.childBlockIds) {
         const currentChildIds = [...parentBlock.props.childBlockIds];
         const oldChildIndex = currentChildIds.indexOf(activeId);
         const newChildIndex = currentChildIds.indexOf(overId);
@@ -217,14 +142,14 @@ const EditorCanvas: React.FC = () => {
     }
 
     // Scenario 3: Moving a top-level block INTO a GridBlock
-    console.log(`Scenario 3 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overIsGridContainer=${overData?.isGridContainer}, overParent=${overData?.parentId}`);
+    console.log(`Scenario 3 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overIsParentContainer=${overData?.isParentContainer}, overParent=${overData?.parentId}`);
     if (activeData && overData && !activeData.parentId && activeId !== overId) {
       let targetGridId: string | undefined = undefined;
       let targetGridBlockInstance: BlockInstance | undefined = undefined;
       let insertionIndex: number = -1; // Where to insert in childBlockIds
 
       // Sub-scenario 3a: Dropping directly onto a GridBlock container
-      if (overData.isGridContainer) {
+      if (overData.isParentContainer) {
         targetGridId = overData.blockId; 
         targetGridBlockInstance = currentGlobalBlocks.find(b => b.id === targetGridId);
         if (targetGridBlockInstance && targetGridBlockInstance.props.childBlockIds) {
@@ -276,7 +201,7 @@ const EditorCanvas: React.FC = () => {
     }
 
     // Scenario 4: Moving a block OUT of a GridBlock to the top level
-    console.log(`Scenario 4 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsGridContainer=${overData?.isGridContainer}`);
+    console.log(`Scenario 4 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsParentContainer=${overData?.isParentContainer}`);
     // activeData and activeData.parentId are confirmed by the if condition below
     // overData can be null, so overData?.parentId and overData?.isGridContainer are appropriate.
     if (activeData && activeData.parentId && activeId !== overId) { // active is a child
@@ -285,7 +210,7 @@ const EditorCanvas: React.FC = () => {
       // Otherwise, it allows control to flow to Scenario 5 (e.g., if dropping onto another grid).
 
       // Check if dropping onto a non-grid top-level item OR onto the canvas itself
-      if (!overData || (!overData.parentId && !overData.isGridContainer)) {
+      if (!overData || (!overData.parentId && !overData.isParentContainer)) {
         console.log('Scenario 4 ACTION: Moving block OUT of grid to top level.');
 
         const blockBeingMoved = currentGlobalBlocks.find(b => b.id === activeId);
@@ -340,7 +265,7 @@ const EditorCanvas: React.FC = () => {
     }
 
     // Scenario 5: Moving a block BETWEEN different GridBlocks
-    console.log(`Scenario 5 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsGridContainer=${overData?.isGridContainer}`);
+    console.log(`Scenario 5 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsParentContainer=${overData?.isParentContainer}`);
     // activeData, activeData.parentId, and overData are confirmed by the if condition below
     if (activeData && activeData.parentId && overData && activeId !== overId) {
       console.log('Scenario 5 ENTERED: Attempting to move block BETWEEN grids.');
@@ -350,7 +275,7 @@ const EditorCanvas: React.FC = () => {
       let insertionIndexInTarget: number = -1;
 
       // Sub-scenario 5a: Dropping directly onto another GridBlock container
-      if (overData.isGridContainer && overData.blockId !== sourceGridId) {
+      if (overData.isParentContainer && overData.blockId !== sourceGridId) {
         targetGridId = overData.blockId;
         targetGridBlockInstance = currentGlobalBlocks.find(b => b.id === targetGridId);
         if (targetGridBlockInstance && targetGridBlockInstance.props.childBlockIds) {
@@ -402,7 +327,6 @@ const EditorCanvas: React.FC = () => {
         console.log(`Scenario 5 ABORT: targetGridId invalid ('${targetGridId}') or same as sourceGridId ('${sourceGridId}').`);
       }
     }
-
     // Fallback: if only clicked on an item (activeId === overId), or if drag didn't result in reorder for above scenarios
     if (activeId === overId || (activeData && activeId === activeData.blockId)) {
       selectBlock(activeId);
@@ -410,7 +334,122 @@ const EditorCanvas: React.FC = () => {
     setActiveDraggedBlock(null); // Clear the active dragged block state
   }; // End of handleDragEnd
 
-  const dndContextId = React.useId(); // Stable ID for DndContext
+  const handleDragCancel = () => {
+    setPlaceholderInfo(null); // Clear placeholder on drag cancel
+    setActiveDraggedBlock(null);
+    setOverlayDepthStyle({}); // Reset overlay style
+  };
+
+  const handleDragMove = (event: import('@dnd-kit/core').DragMoveEvent) => {
+    const { active, over } = event;
+    const currentBlocks = useBlockEditorStore.getState().blocks; // Get current blocks for parent check
+
+    if (!active || !over) {
+      setOverlayDepthStyle({});
+      return;
+    }
+
+    const activeData = active.data.current as { parentId?: string | null, blockId: string };
+    if (!activeData) {
+      setOverlayDepthStyle({});
+      return;
+    }
+    const draggedItemParentId = activeData.parentId;
+    console.log('[DragMove] Active Item:', active.id, 'Active Parent ID:', draggedItemParentId, 'Active Data:', JSON.stringify(activeData));
+
+    let effectiveTargetParentId: string | null | undefined = undefined;
+    const overData = over.data.current as { parentId?: string | null, blockId: string, isParentContainer?: boolean };
+    console.log('[DragMove] Raw overData:', over.data.current);
+    console.log('[DragMove] Parsed overData.parentId:', overData?.parentId, 'Parsed overData.isParentContainer:', overData?.isParentContainer, 'Parsed overData.blockId:', overData?.blockId);
+
+    if (overData) { // Hovering over a sortable item
+      if (overData.isParentContainer) {
+        effectiveTargetParentId = overData.blockId; // Dropping into this container item
+      } else {
+        effectiveTargetParentId = overData.parentId; // Dropping into the same container as this item
+      }
+    } else { // Hovering over a droppable SortableContext area (not an item)
+      if (over.id === 'root-canvas-context') { 
+        effectiveTargetParentId = null; // Target is the root canvas
+      } else {
+        const containerBlock = currentBlocks.find(b => b.id === over.id);
+        if (containerBlock && ['grid', 'container', 'columns'].includes(containerBlock.type)) {
+          effectiveTargetParentId = containerBlock.id;
+        } else {
+          setOverlayDepthStyle({}); 
+          return;
+        }
+      }
+    }
+    console.log('[DragMove] Over Item/Context:', over.id, 'Effective Target Parent ID:', effectiveTargetParentId, 'Over Data:', JSON.stringify(overData));
+
+    if (draggedItemParentId !== effectiveTargetParentId) {
+      setOverlayDepthStyle({
+        transform: 'scale(0.95)',
+        boxShadow: 'rgba(0, 0, 0, 0.3) 0px 8px 24px',
+        transition: 'transform 0.2s ease-out, boxShadow 0.2s ease-out',
+      });
+    } else {
+      setOverlayDepthStyle({
+        transform: 'scale(1)', // Reset scale
+        boxShadow: 'none', // Reset shadow
+        transition: 'transform 0.2s ease-out, boxShadow 0.2s ease-out'
+      });
+    }
+
+    // Logic to set placeholderInfo
+    let newPlaceholder: PlaceholderInfo | null = null;
+    if (active && over) {
+      const activeRect = active.rect.current.initial;
+      // Ensure active.data.current exists and has blockId before trying to get element for height.
+      // For now, using a fixed or activeRect height is safer.
+      const placeholderHeight = activeRect?.height ?? 60; // Default height
+
+      const overId = String(over.id);
+      type DndDataType = {
+          blockId: string;
+          parentId?: string | null;
+          isParentContainer?: boolean;
+          sortable?: { index: number; containerId: string }; // Provided by dnd-kit sortable
+      };
+      const overData = over.data.current as DndDataType | undefined;
+    const activeData = active.data.current as DndDataType | undefined;
+
+    let pTargetParentId: string | null | undefined = undefined; 
+    let pInsertBeforeBlockId: string | undefined = undefined;
+
+      if (overId === 'root-canvas-context') {
+        pTargetParentId = null; // Root canvas
+        // If dragging over a specific item in the root, overData might be populated by that item
+        if (overData?.blockId && (overData.parentId === null || overData.parentId === undefined)) {
+            // This simple logic places it before the item being hovered over.
+            // More complex logic could check top/bottom half of the item.
+            pInsertBeforeBlockId = overData.blockId;
+        }
+      } else if (overData?.blockId) { // Hovering over a specific block or a container
+        if (overData.isParentContainer) { // Target is ON the container block itself
+          pTargetParentId = overData.blockId;
+          // Placeholder will be at the end of this container's children, so no insertBeforeBlockId needed here.
+          // It will be appended if no child is directly under the cursor.
+        } else { // Target is near another child item (not the container itself)
+          pTargetParentId = overData.parentId;
+          pInsertBeforeBlockId = overData.blockId; // Insert before the item we are over
+        }
+      }
+      
+      // Prevent placeholder if dragging an item onto itself without changing logical position
+      if (activeData?.blockId === pInsertBeforeBlockId && activeData?.parentId === pTargetParentId) {
+          newPlaceholder = null; 
+      } else if (pTargetParentId !== undefined) { // A valid parent target was identified
+        newPlaceholder = {
+          targetParentId: pTargetParentId,
+          insertBeforeBlockId: pInsertBeforeBlockId,
+          placeholderHeight: placeholderHeight,
+        };
+      }
+    }
+    setPlaceholderInfo(newPlaceholder);
+  };
 
   return (
     <div className="bg-background p-4 min-h-screen flex flex-col items-center justify-start w-full">
@@ -424,30 +463,75 @@ const EditorCanvas: React.FC = () => {
         className="bg-card shadow-lg mx-auto max-w-full"
       >
       <DndContext
-        id={dndContextId}
         sensors={sensors}
-        collisionDetection={rectIntersection} // Presuming rectIntersection is correct from previous steps
+        collisionDetection={rectIntersection}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
+        onDragMove={handleDragMove}
+        onDragCancel={handleDragCancel}
       >
-        <SortableContext items={topLevelBlocksToRender.map(b => b.id)} strategy={verticalListSortingStrategy}>
-          {topLevelBlocksToRender.length > 0 ? (
-            topLevelBlocksToRender.map(block => <SortableBlockItem key={block.id} block={block} />)
-          ) : (
-            <div className="text-center text-gray-500 py-10">
-              <p>Editor is empty. Add some blocks to get started!</p>
-            </div>
-          )}
+        <SortableContext id="root-canvas-context" items={topLevelBlocksToRender.map(b => b.id)} strategy={verticalListSortingStrategy}>
+          {(() => {
+            const itemsToRender: JSX.Element[] = [];
+            let placeholderRenderedForRoot = false;
+
+            if (placeholderInfo && placeholderInfo.targetParentId === null) {
+              // Logic for rendering items with placeholder at root level
+              if (topLevelBlocksToRender.length === 0) {
+                // If canvas is empty, just render the placeholder
+                itemsToRender.push(
+                  <Placeholder key="placeholder-empty-root" height={placeholderInfo.placeholderHeight} />
+                );
+                placeholderRenderedForRoot = true; // Consider it rendered
+              } else {
+                topLevelBlocksToRender.forEach(block => {
+                  if (!placeholderRenderedForRoot && placeholderInfo.insertBeforeBlockId === block.id) {
+                    itemsToRender.push(
+                      <Placeholder key={`placeholder-before-${block.id}`} height={placeholderInfo.placeholderHeight} />
+                    );
+                    placeholderRenderedForRoot = true;
+                  }
+                  itemsToRender.push(
+                    <SortableChildItem key={block.id} blockId={block.id} placeholderInfo={placeholderInfo} />
+                  );
+                });
+                if (!placeholderRenderedForRoot) { // Append if not inserted before any item
+                  itemsToRender.push(
+                    <Placeholder key="placeholder-root-append" height={placeholderInfo.placeholderHeight} />
+                  );
+                }
+              }
+            } else {
+              // No placeholder for root, or placeholder is for a nested context, or no placeholder active
+              topLevelBlocksToRender.forEach(block => {
+                itemsToRender.push(
+                  <SortableChildItem key={block.id} blockId={block.id} placeholderInfo={placeholderInfo} />
+                );
+              });
+            }
+
+            if (itemsToRender.length > 0) {
+              return itemsToRender;
+            } else if (topLevelBlocksToRender.length === 0 && (!placeholderInfo || placeholderInfo.targetParentId !== null)) {
+               // Canvas is empty and no placeholder for root (placeholder might be for a child context not rendered here)
+                return (
+                  <div className="text-center text-gray-500 py-12">{hu.editorIsEmpty}</div>
+                );
+            }
+            return itemsToRender; // Fallback, should be covered by above logic
+          })()}
         </SortableContext>
         <DragOverlay 
           dropAnimation={null} 
           style={{ zIndex: 9999 }} // Apply z-index directly to DragOverlay
         >
-          {activeDraggedBlock ? <ActiveDragOverlayContent block={activeDraggedBlock} /> : null}
+          {activeDraggedBlock ? (
+            <ActiveDragOverlayContent block={activeDraggedBlock} dynamicStyle={overlayDepthStyle} />
+          ) : null}
         </DragOverlay>
       </DndContext>
-      </div> {/* Closing viewport div */}
-    </div>
+    </div> {/* Closing viewport div */}
+  </div>
   );
 };
 

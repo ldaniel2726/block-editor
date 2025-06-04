@@ -1,4 +1,5 @@
 import React from 'react';
+import { BlockComponentProps } from '@/blockConfig';
 import Image from 'next/image';
 
 export interface Product {
@@ -36,7 +37,12 @@ export interface ProductGridBlockProps {
   titleAlignment?: 'left' | 'center' | 'right';
 }
 
-const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
+const ProductGridBlock: React.FC<ProductGridBlockProps & BlockComponentProps> = ({
+  // From BlockComponentProps
+  blockId,
+  isSelected,
+
+  // From ProductGridBlockProps
   title = 'Featured Products',
   columns = 3,
   gap = 'gap-6',
@@ -56,10 +62,16 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
     { id: 'prod_3', name: 'Mechanical Keyboard', imageUrl: 'https://via.placeholder.com/300x300/999999/FFFFFF?Text=Product+3', price: '$129.99', linkUrl: '#' },
   ],
 }) => {
+  const selectionStyle: React.CSSProperties = isSelected
+    ? {
+        border: '2px dashed #7c3aed',
+        boxSizing: 'border-box',
+      }
+    : {};
   // Dynamically create the grid columns class. Tailwind's JIT compiler can handle this.
   const gridColsClass = `grid-cols-${columns}`;
 
-  const containerStyle: React.CSSProperties = {
+  const baseContainerStyle: React.CSSProperties = {
     backgroundColor: blockBackgroundColor,
     paddingTop: padding?.paddingTop ? `${padding.paddingTop}px` : undefined,
     paddingRight: padding?.paddingRight ? `${padding.paddingRight}px` : undefined,
@@ -92,8 +104,10 @@ const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
     fontFamily: getFontFamily(titleFontFamily),
   };
 
+  const finalContainerStyle = { ...baseContainerStyle, ...selectionStyle };
+
   return (
-    <div style={containerStyle}>
+    <div style={finalContainerStyle} data-block-id={blockId} data-block-type="product-grid">
       {title && <h2 className={`text-2xl font-bold mb-6 ${getTitleAlignmentClass()}`} style={titleStyle}>{title}</h2>}
       <div className={`grid ${gridColsClass} ${gap}`}>
         {products.map((product, index) => {
