@@ -104,7 +104,7 @@ const ColumnsBlock: React.FC<ColumnsBlockProps & BlockComponentProps> = (combine
         </SortableContext>
       ) : (
         <div style={{ gridColumn: `span ${columns > 0 ? columns : 1}` }}>
-          <div className="text-center text-gray-500 py-8 col-span-full">{hu.columnsNoChildren}</div>
+          <div data-editor-hint="" className="text-center text-gray-500 py-8 col-span-full">{hu.columnsNoChildren}</div>
         </div>
       )}
     </div>

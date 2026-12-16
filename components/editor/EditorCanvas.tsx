@@ -470,7 +470,7 @@ const EditorCanvas: React.FC = () => {
           overflowY: 'auto',
           transition: 'width 0.3s ease-in-out, height 0.3s ease-in-out',
         }}
-        className="bg-card shadow-lg mx-auto max-w-full"
+        data-canvas="" className="bg-card shadow-lg mx-auto max-w-full"
       >
       <DndContext
         sensors={sensors}
