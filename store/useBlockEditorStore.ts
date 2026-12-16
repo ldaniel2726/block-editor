@@ -84,8 +84,24 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
 
   removeBlock: (id: string) =>
     set(produce((state: BlockEditorState) => {
-      state.blocks = state.blocks.filter(b => b.id !== id);
-      if (state.selectedBlockId === id) {
+      const removed = new Set([id]);
+      const children = new Map<string, string[]>();
+      for (const block of state.blocks) {
+        if (!block.parentId) continue;
+        const siblings = children.get(block.parentId) ?? [];
+        siblings.push(block.id);
+        children.set(block.parentId, siblings);
+      }
+      // Set iteration visits new entries once, even in a malformed cyclic draft.
+      for (const parent of removed) {
+        for (const child of children.get(parent) ?? []) removed.add(child);
+      }
+      state.blocks = state.blocks.filter(b => !removed.has(b.id));
+      for (const block of state.blocks) {
+        const ids = block.props.childBlockIds;
+        if (Array.isArray(ids)) block.props.childBlockIds = ids.filter(child => !removed.has(child));
+      }
+      if (state.selectedBlockId && removed.has(state.selectedBlockId)) {
         state.selectedBlockId = null;
       }
     })),
