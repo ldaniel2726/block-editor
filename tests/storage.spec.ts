@@ -6,7 +6,7 @@ const save = (page: Page) => page.getByRole('button', { name: 'Mentés', exact: 
 const toggle = (page: Page) => page.locator('#autosave-switch');
 
 test('auto-save survives reload, manual edits require Save', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await spacer(page).click();
   await expect(page.locator('header').getByRole('status')).toHaveText('Mentve');
   await page.reload();
@@ -36,14 +36,14 @@ test('old drafts load without rewriting them on selection', async ({ page }) => 
     pageSlug: 'first-page', selectedBlockId: null,
   }, version: 0 });
   await page.addInitScript(value => localStorage.setItem('block-editor-storage', value), draft);
-  await page.goto('/');
+  await page.goto('./');
   await expect(blocks(page)).toHaveCSS('height', '75px');
   await blocks(page).click();
   expect(await page.evaluate(() => localStorage.getItem('block-editor-storage'))).toBe(draft);
 });
 
 test('a failed write is visible and can be retried', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(spacer(page)).toBeVisible();
   await page.evaluate(() => {
     const original = Storage.prototype.setItem;
@@ -64,7 +64,7 @@ test('a failed write is visible and can be retried', async ({ page }) => {
 
 test('does not replace an unreadable draft', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('block-editor-storage', '{'));
-  await page.goto('/');
+  await page.goto('./');
   await spacer(page).click();
   await expect(page.locator('header').getByRole('status')).toContainText('szünetel');
   expect(await page.evaluate(() => localStorage.getItem('block-editor-storage'))).toBe('{');

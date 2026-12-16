@@ -1,5 +1,7 @@
 # Block Editor
 
+[Try the editor in your browser](https://ldaniel2726.github.io/block-editor/)
+
 Build a page from reusable blocks, rearrange them on the canvas and inspect the layout at phone, tablet and desktop widths. The editor runs in the browser and has a Hungarian interface.
 
 ![Editing the hero of a sample Budapest event page, with the block palette on the left and properties on the right](docs/editor.png)
@@ -36,3 +38,7 @@ npm test
 ```
 
 The Playwright tests start the production build on port 3127. They cover manual saves, reloads, auto-save, compatibility with existing drafts, failed writes and malformed data.
+
+## GitHub Pages
+
+CI lints the project, builds a static export with `GITHUB_PAGES=true` and runs the same Chromium tests at the published base path. Only a passing push to main can deploy. Local development and the normal production build still use the site root.

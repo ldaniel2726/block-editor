@@ -1,7 +1,11 @@
+const pages = process.env.GITHUB_PAGES === 'true';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(pages && { output: 'export', basePath: '/block-editor', trailingSlash: true }),
   reactStrictMode: true,
   images: {
+    unoptimized: pages,
     remotePatterns: [
       {
         protocol: 'https',
