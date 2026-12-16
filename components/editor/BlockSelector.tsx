@@ -1,3 +1,4 @@
+import Layers from './Layers';
 import React from 'react';
 import { useBlockEditorStore, type BlockType } from '@/store/useBlockEditorStore';
 import { hu } from '@/locales/hu';
@@ -34,6 +35,7 @@ const BlockSelector: React.FC = () => {
           </button>
         ))}
       </div>
+      <Layers />
     </div>
   );
 };
