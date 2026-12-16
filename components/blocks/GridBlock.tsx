@@ -1,3 +1,6 @@
+import { SortableContext, rectSortingStrategy } from '@dnd-kit/sortable';
+import SortableChildItem from '@/components/editor/SortableChildItem';
+import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
 import React from 'react';
 import { BlockComponentProps } from '@/blockConfig';
 // BlockInstance and getBlockConfigByType are no longer directly used here.
@@ -26,11 +29,7 @@ const GridBlock: React.FC<GridBlockProps & BlockComponentProps> = ({
   blockId, // Use this for data-block-id
   isSelected
 }) => {
-  // In a real scenario, we'd fetch the actual child BlockInstance objects using their IDs
-  // from the global block store (useBlockEditorStore)
-  // For now, this is a placeholder to illustrate structure.
-  // const { blocks } = useBlockEditorStore();
-  // const childBlocks = blocks.filter(b => childBlockIds.includes(b.id));
+  const preview = useEditorSettingsStore(state => state.isPreviewMode);
 
   const gridStyle: React.CSSProperties = {
     display: 'grid',
@@ -40,25 +39,19 @@ const GridBlock: React.FC<GridBlockProps & BlockComponentProps> = ({
     justifyItems: horizontalAlign,
     padding: `${gap / 2}px`, // Add some padding for visual clarity
     minHeight: '100px', // Ensure the grid has some height even when empty in editor
-    border: isSelected ? '2px dashed #7c3aed' : '1px dashed #ccc', // Conditional border for selection
+    border: preview ? 'none' : isSelected ? '2px dashed #7c3aed' : '1px dashed #ccc', // Conditional border for selection
     boxSizing: 'border-box', // Ensure border doesn't change element size
   };
 
   return (
     <div style={gridStyle} data-block-id={blockId} data-block-type="grid">
-      {children}
-      {!children && childBlockIds.length === 0 && (
-        <div 
-          className="col-span-full text-center text-gray-400 p-4 border border-dashed border-gray-300 rounded-md flex items-center justify-center"
-          style={{ gridColumn: `span ${columns}` }} // Ensure placeholder spans all columns
-        >
-          Empty Grid: Drag blocks here or add new ones.
-        </div>
-      )}
-      {/* If children are provided, they will be rendered here. 
-          If no children are provided AND childBlockIds is empty, the placeholder is shown.
-          If childBlockIds has items but children is not yet populated (e.g. during initial load or complex state update),
-          it might appear empty until EditorCanvas provides the children. */}
+      {children ?? (childBlockIds.length > 0 ? (
+        <SortableContext items={childBlockIds} id={blockId} strategy={rectSortingStrategy}>
+          {childBlockIds.map(id => <SortableChildItem key={id} blockId={id} />)}
+        </SortableContext>
+      ) : !preview && (
+        <div className="col-span-full p-4 text-center text-gray-500">Húzz ide egy blokkot.</div>
+      ))}
     </div>
   );
 };
