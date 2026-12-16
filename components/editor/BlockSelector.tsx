@@ -2,6 +2,7 @@ import React from 'react';
 import { useBlockEditorStore, type BlockType } from '@/store/useBlockEditorStore';
 import { hu } from '@/locales/hu';
 import { blockConfig } from '@/blockConfig';
+import Templates from './Templates';
 import { PlusCircle } from 'lucide-react';
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -17,6 +18,7 @@ const BlockSelector: React.FC = () => {
   return (
     <div className="w-64 bg-zinc-900 p-4 text-gray-100 border-r border-zinc-950 h-screen overflow-y-auto">
       <h3 className="text-lg font-semibold mb-4">{hu.addBlocksTitle}</h3>
+      <Templates />
       <input type="search" aria-label="Blokk keresése" placeholder="Blokk keresése…"
         className="mb-3 w-full rounded border border-zinc-600 bg-zinc-800 px-3 py-2 text-sm"
         value={query} onChange={event => setQuery(event.target.value)}
