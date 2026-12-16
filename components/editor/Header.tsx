@@ -1,7 +1,8 @@
 "use client"
 
 import React from 'react';
-import { Save, Eye, Smartphone, Tablet, Monitor } from 'lucide-react';
+import { undo, redo, useHistory } from '@/store/history';
+import { Undo2, Redo2, Save, Eye, Smartphone, Tablet, Monitor } from 'lucide-react';
 import { Switch } from "@/components/ui/switch"; // Added for shadcn/ui Switch
 import { Button } from "@/components/ui/button"; // Added for shadcn/ui Button (for Save button)
 import { useEditorSettingsStore } from '../../store/useEditorSettingsStore';
@@ -34,10 +35,11 @@ const Header: React.FC = () => {
 
   const activeDeviceViewClasses = 'bg-green-600 text-white hover:bg-green-800'; // Neon green for active
 
+  const { canUndo, canRedo } = useHistory();
   const status = useSaveStatus();
 
   return (
-    <header className={`p-2 flex items-center justify-between shadow-md sticky top-0 z-50 ${headerThemeClasses}`}>
+    <header className={`p-2 flex flex-wrap gap-1 items-center justify-between shadow-md sticky top-0 z-50 ${headerThemeClasses}`}>
       <div className="flex items-center space-x-2">
         {/* Auto-save Toggle */}
         <div className="flex items-center space-x-2 p-2">
@@ -70,6 +72,10 @@ const Header: React.FC = () => {
       </div>
 
       <div className="flex items-center space-x-2">
+        {!isPreviewMode && <>
+          <button title="Visszavonás" className="p-2 disabled:opacity-30" disabled={!canUndo} onClick={undo}><Undo2 size={18} /></button>
+          <button title="Újra" className="p-2 disabled:opacity-30" disabled={!canRedo} onClick={redo}><Redo2 size={18} /></button>
+        </>}
         {/* Device View Toggles */}
         <button
           onClick={() => setDeviceView('mobile')}
