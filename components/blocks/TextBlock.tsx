@@ -1,3 +1,4 @@
+import { cleanText } from '@/lib/cleanText';
 import React from 'react';
 import { BlockComponentProps } from '@/blockConfig';
 
@@ -79,19 +80,15 @@ const TextBlock: React.FC<TextBlockProps & BlockComponentProps> = ({
     marginLeft: margin?.marginLeft ? `${margin.marginLeft}px` : undefined,
   };
 
-  // IMPORTANT: Ensure 'content' is sanitized if it comes from user input to prevent XSS.
-  // For now, we'll render it directly.
   const finalStyle = { ...baseStyle, ...selectionStyle };
 
-  // IMPORTANT: Ensure 'content' is sanitized if it comes from user input to prevent XSS.
-  // For now, we'll render it directly.
   return (
     <div 
       data-block-id={blockId} 
       data-block-type="text"
       className={combinedClasses} 
       style={finalStyle} 
-      dangerouslySetInnerHTML={{ __html: content }} 
+      dangerouslySetInnerHTML={{ __html: cleanText(content) }}
     />
   );
 };

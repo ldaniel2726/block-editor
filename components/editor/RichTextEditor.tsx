@@ -1,3 +1,4 @@
+import { cleanText } from '@/lib/cleanText';
 import React from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -19,11 +20,17 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ content, onChange, clas
         // blockquote: false,
       }),
     ],
-    content: content,
+    content: cleanText(content),
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
   });
+
+  React.useEffect(() => {
+    if (!editor) return;
+    const html = cleanText(content);
+    if (editor.getHTML() !== html) editor.commands.setContent(html, false);
+  }, [editor, content]);
 
   if (!editor) {
     return null;
