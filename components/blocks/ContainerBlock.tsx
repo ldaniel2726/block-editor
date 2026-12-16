@@ -95,7 +95,7 @@ const ContainerBlock: React.FC<ContainerBlockProps & BlockComponentProps> = (com
         <SortableContext id={blockId} items={childBlockIds} strategy={verticalListSortingStrategy}>
           <div className="children-container p-4 min-h-[50px]">
             {(() => {
-              const itemsToRender: JSX.Element[] = [];
+              const itemsToRender: React.JSX.Element[] = [];
               let placeholderHasBeenRendered = false;
 
               if (showPlaceholderInThisContainer) {

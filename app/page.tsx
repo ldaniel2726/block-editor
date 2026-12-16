@@ -1,6 +1,7 @@
 'use client'; // Required for Zustand with localStorage and event handlers
 
 import React, { useState, useEffect } from 'react';
+import { connectDocumentStorage } from '@/store/documentStorage';
 import dynamic from 'next/dynamic';
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore'; // Added
 
@@ -17,7 +18,9 @@ export default function EditorPage() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    const disconnect = connectDocumentStorage();
     setIsClient(true);
+    return disconnect;
   }, []);
 
   if (!isClient) {

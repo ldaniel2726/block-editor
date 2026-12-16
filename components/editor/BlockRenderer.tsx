@@ -39,12 +39,9 @@ const BlockRenderer: React.FC<BlockRendererProps> = ({ blockId }) => {
     // If deep selection is needed, this component might need to handle onClick and call selectBlock.
   };
 
-  // The 'as any' cast is used here because TypeScript can't easily infer the specific props type 
-  // for the dynamically chosen BlockComponent. This is a common pattern in highly dynamic renderers.
-  // Ensure that TProps in BlockConfig and the actual component props are compatible.
   return (
     <div onClick={(e) => { e.stopPropagation(); selectBlock(block.id); }} className="block-wrapper">
-        <BlockComponent {...componentProps as any} />
+        <BlockComponent {...componentProps} />
     </div>
   );
 };

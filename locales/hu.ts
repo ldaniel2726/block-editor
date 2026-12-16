@@ -148,6 +148,13 @@ export const hu = {
   columns: "Oszlopok",
 
   headerSave: "Mentés",
+  saveStatus: {
+    idle: "",
+    saved: "Mentve",
+    dirty: "Nincs mentve",
+    error: "Sikertelen mentés",
+    unreadable: "A vázlat nem tölthető be. A mentés szünetel.",
+  },
   headerAutoSave: "Automatikus mentés",
 
   headerPreviewModeEditing: "Szerkesztés",

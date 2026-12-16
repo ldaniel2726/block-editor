@@ -7,7 +7,7 @@ import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-ki
 // GripVertical and Trash2 are now in SortableChildItem
 import SortableChildItem from './SortableChildItem';
 import Placeholder from './Placeholder'; // Corrected import
-import { DndDataType, PlaceholderInfo } from '@/types'; // Ensured path
+import { PlaceholderInfo } from '@/types'; // Ensured path
 import { hu } from "@/locales/hu";
 // ScrollArea import removed as it's unused
 
@@ -472,7 +472,7 @@ const EditorCanvas: React.FC = () => {
       >
         <SortableContext id="root-canvas-context" items={topLevelBlocksToRender.map(b => b.id)} strategy={verticalListSortingStrategy}>
           {(() => {
-            const itemsToRender: JSX.Element[] = [];
+            const itemsToRender: React.JSX.Element[] = [];
             let placeholderRenderedForRoot = false;
 
             if (placeholderInfo && placeholderInfo.targetParentId === null) {
