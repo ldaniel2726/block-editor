@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react';
+import Documents from './Documents';
 import { undo, redo, useHistory } from '@/store/history';
 import { Undo2, Redo2, Save, Eye, Smartphone, Tablet, Monitor } from 'lucide-react';
 import { Switch } from "@/components/ui/switch"; // Added for shadcn/ui Switch
@@ -101,7 +102,7 @@ const Header: React.FC = () => {
       </div>
 
       <div className="flex items-center space-x-2">
-        {/* Preview Mode Toggle */}
+        {!isPreviewMode && <Documents />}
         <button
           onClick={togglePreviewMode}
           title={isPreviewMode ? 'Switch to Editing Mode' : 'Switch to Preview Mode'}

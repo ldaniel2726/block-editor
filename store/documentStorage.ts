@@ -20,7 +20,7 @@ export function saveDocument() {
   }
 }
 
-function isStoredBlock(block: unknown) {
+export function isStoredBlock(block: unknown) {
   return block !== null && typeof block === 'object' &&
     'id' in block && typeof block.id === 'string' &&
     'type' in block && typeof block.type === 'string' &&
