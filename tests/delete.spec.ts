@@ -11,7 +11,7 @@ test('deleting a parent removes its descendants but keeps siblings', async ({ pa
     localStorage.setItem('block-editor-storage', JSON.stringify({ version: 0, state: { blocks, selectedBlockId: 'a' } }));
   });
   await page.goto('./');
-  await page.getByRole('button', { name: 'Delete block', exact: true }).click();
+  await page.locator('button[aria-label="Delete block"]').click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('block-editor-storage')!).state);
   expect(saved.blocks.map((block: { id: string }) => block.id)).toEqual(['d']);
   expect(saved.selectedBlockId).toBeNull();
