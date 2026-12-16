@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch"; // Added for shadcn/ui Switch
 import { Button } from "@/components/ui/button"; // Added for shadcn/ui Button (for Save button)
 import { useEditorSettingsStore } from '../../store/useEditorSettingsStore';
 import { saveDocument, useSaveStatus } from '@/store/documentStorage';
-import { hu } from '@/locales/hu';
+import { labels, english, localize } from '@/locales';
 import Backup from './Backup';
 import ExportPage from './ExportPage';
 
@@ -52,7 +52,7 @@ const Header: React.FC = () => {
             onCheckedChange={toggleAutoSave}
             aria-label={isAutoSaveEnabled ? 'Disable Auto-save' : 'Enable Auto-save'}
           />
-          <label htmlFor="autosave-switch" className={`text-sm ${textColorClasses}`}>{hu.headerAutoSave}</label>
+          <label htmlFor="autosave-switch" className={`text-sm ${textColorClasses}`}>{labels.headerAutoSave}</label>
         </div>
 
         {/* Save Button (conditional) */}
@@ -60,25 +60,25 @@ const Header: React.FC = () => {
           <Button
             onClick={saveDocument}
             disabled={status === 'unreadable'}
-            title={hu.headerSave}
+            title={labels.headerSave}
             variant="default" // Use default solid button style from shadcn/ui
             size="default"
             className="bg-green-600 text-white hover:bg-green-800"
           >
             <Save size={18} className="mr-1" />
-            {hu.headerSave}
+            {labels.headerSave}
           </Button>
         )}
         <span role="status" className={`text-xs ${status === 'error' ? 'text-red-600' : textColorClasses}`}>
-          {hu.saveStatus[status]}
+          {labels.saveStatus[status]}
         </span>
         {isPreviewMode ? <ExportPage /> : <Backup />}
       </div>
 
       <div className="flex flex-wrap items-center gap-1">
         {!isPreviewMode && <>
-          <button title="Visszavonás" className="p-2 disabled:opacity-30" disabled={!canUndo} onClick={undo}><Undo2 size={18} /></button>
-          <button title="Újra" className="p-2 disabled:opacity-30" disabled={!canRedo} onClick={redo}><Redo2 size={18} /></button>
+          <button title={localize('Visszavonás', 'Undo')} className="p-2 disabled:opacity-30" disabled={!canUndo} onClick={undo}><Undo2 size={18} /></button>
+          <button title={localize('Újra', 'Redo')} className="p-2 disabled:opacity-30" disabled={!canRedo} onClick={redo}><Redo2 size={18} /></button>
         </>}
         {/* Device View Toggles */}
         <button
@@ -112,10 +112,18 @@ const Header: React.FC = () => {
           className={`p-2 rounded flex items-center ${buttonHoverClasses}`}
         >
           <Eye size={20} className={iconColorClasses} />
-          <span className={`ml-1 text-sm ${textColorClasses}`}>{isPreviewMode ? hu.headerPreviewModeEditing : hu.headerPreviewModePreview}</span>
+          <span className={`ml-1 text-sm ${textColorClasses}`}>{isPreviewMode ? labels.headerPreviewModeEditing : labels.headerPreviewModePreview}</span>
         </button>
 
-        {/* Theme toggles removed as per request */}
+        <button className="p-2 text-sm font-medium disabled:opacity-40"
+          disabled={status === 'dirty' || status === 'error' || status === 'unreadable'}
+          title={english ? 'Magyar' : 'English'}
+          onClick={() => {
+            const url = new URL(location.href);
+            if (english) url.searchParams.delete('lang');
+            else url.searchParams.set('lang', 'en');
+            location.assign(url);
+          }}>{english ? 'HU' : 'EN'}</button>
       </div>
     </header>
   );

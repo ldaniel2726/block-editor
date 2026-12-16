@@ -1,5 +1,6 @@
 'use client'; // Required for Zustand with localStorage and event handlers
 
+import { english, localize } from '@/locales';
 import React, { useState, useEffect } from 'react';
 import { useBlockEditorStore } from '@/store/useBlockEditorStore';
 import { connectHistory } from '@/store/history';
@@ -21,6 +22,7 @@ export default function EditorPage() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    document.documentElement.lang = english ? 'en' : 'hu';
     const disconnect = connectDocumentStorage();
     setIsClient(true);
     const stopHistory = connectHistory();
@@ -32,9 +34,9 @@ export default function EditorPage() {
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
-  const [panel, setPanel] = useState('Vászon');
+  const [panel, setPanel] = useState('canvas');
   useEffect(() => useBlockEditorStore.subscribe((next, prev) => {
-    if (next.selectedBlockId !== prev.selectedBlockId) setPanel('Vászon');
+    if (next.selectedBlockId !== prev.selectedBlockId) setPanel('canvas');
   }), []);
 
   if (!isClient) {
@@ -45,20 +47,24 @@ export default function EditorPage() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background font-sans">
       {!isPreviewMode && (
-        <nav className="flex bg-zinc-950 text-white lg:hidden" aria-label="Panelek">
-          {['Blokkok', 'Vászon', 'Beállítások'].map(name =>
-            <button key={name} onClick={() => setPanel(name)} aria-pressed={name === panel}
+        <nav className="flex bg-zinc-950 text-white lg:hidden" aria-label={localize('Panelek', 'Panels')}>
+          {Object.entries({
+            blocks: localize('Blokkok', 'Blocks'),
+            canvas: localize('Vászon', 'Canvas'),
+            settings: localize('Beállítások', 'Settings'),
+          }).map(([id, name]) =>
+            <button key={id} onClick={() => setPanel(id)} aria-pressed={id === panel}
               className="flex-1 py-3 text-sm aria-pressed:bg-green-700">{name}</button>
           )}
         </nav>
       )}
       <div className="flex flex-1 min-h-0">
-        {!isPreviewMode && <aside className={`${panel === 'Blokkok' ? 'block' : 'hidden'} w-full lg:block lg:w-64 shrink-0 [&>div]:h-full [&>div]:w-full`}><BlockSelector /></aside>}
-        <main className={`${panel === 'Vászon' || isPreviewMode ? 'block' : 'hidden'} lg:block min-w-0 flex-1 overflow-y-auto`}>
+        {!isPreviewMode && <aside className={`${panel === 'blocks' ? 'block' : 'hidden'} w-full lg:block lg:w-64 shrink-0 [&>div]:h-full [&>div]:w-full`}><BlockSelector /></aside>}
+        <main className={`${panel === 'canvas' || isPreviewMode ? 'block' : 'hidden'} lg:block min-w-0 flex-1 overflow-y-auto`}>
           <Header />
           <EditorCanvas />
         </main>
-        {!isPreviewMode && <aside className={`${panel === 'Beállítások' ? 'block' : 'hidden'} w-full lg:block lg:w-80 shrink-0 [&>div]:h-full [&>div]:w-full`}><PropertiesPanel /></aside>}
+        {!isPreviewMode && <aside className={`${panel === 'settings' ? 'block' : 'hidden'} w-full lg:block lg:w-80 shrink-0 [&>div]:h-full [&>div]:w-full`}><PropertiesPanel /></aside>}
       </div>
     </div>
   );

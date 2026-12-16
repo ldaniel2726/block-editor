@@ -9,22 +9,22 @@ import { ColumnsBlockProps } from '@/components/blocks/ColumnsBlock';
 import { ContainerBlockProps } from '@/components/blocks/ContainerBlock';
 import { SpacerBlockProps } from '@/components/blocks/SpacerBlock';
 import { DividerBlockProps } from '@/components/blocks/DividerBlock';
-import { hu } from '@/locales/hu';
+import { labels } from '@/locales';
 import { Package, LayoutGrid, Pilcrow, LayoutDashboard, Columns, Box, ArrowDownUp, Minus as MinusIcon } from 'lucide-react'; // Added LayoutDashboard icon // Example icons, removed Type and ImageIcon
 
 // Dynamically import block components to enable code splitting for the editor
 // Adding a simple loading state for dynamic imports
 
 const fontOptions = [
-  { label: hu.fontFamilySystem, value: 'system-default' },
-  { label: hu.fontFamilyArial, value: 'Arial, sans-serif' },
-  { label: hu.fontFamilyVerdana, value: 'Verdana, sans-serif' },
-  { label: hu.fontFamilyTimes, value: 'Times New Roman, Times, serif' },
-  { label: hu.fontFamilyGeorgia, value: 'Georgia, serif' },
-  { label: hu.fontFamilyCourier, value: 'Courier New, Courier, monospace' },
-  { label: hu.fontFamilySerif, value: 'serif' },
-  { label: hu.fontFamilySansSerif, value: 'sans-serif' },
-  { label: hu.fontFamilyMonospace, value: 'monospace' },
+  { label: labels.fontFamilySystem, value: 'system-default' },
+  { label: labels.fontFamilyArial, value: 'Arial, sans-serif' },
+  { label: labels.fontFamilyVerdana, value: 'Verdana, sans-serif' },
+  { label: labels.fontFamilyTimes, value: 'Times New Roman, Times, serif' },
+  { label: labels.fontFamilyGeorgia, value: 'Georgia, serif' },
+  { label: labels.fontFamilyCourier, value: 'Courier New, Courier, monospace' },
+  { label: labels.fontFamilySerif, value: 'serif' },
+  { label: labels.fontFamilySansSerif, value: 'sans-serif' },
+  { label: labels.fontFamilyMonospace, value: 'monospace' },
 ];
 
 const defaultFontFamily = 'system-default';
@@ -115,281 +115,281 @@ export const blockConfig: {
 } = {
   hero: {
     id: 'hero',
-    name: hu.blockNameHero,
+    name: labels.blockNameHero,
     icon: LayoutGrid,
     category: 'Layout',
     render: HeroBlock,
     fields: {
-      title: { type: 'text', label: hu.heroFieldTitle, defaultValue: 'Amazing Hero Title', placeholder: 'Enter main headline' },
-      titleTextColor: { type: 'color', label: hu.heroFieldTitleTextColor, defaultValue: '#111827' },
-      titleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
-      subtitle: { type: 'textarea', label: hu.heroFieldSubtitle, defaultValue: 'This is a catchy subtitle.', placeholder: 'Enter supporting text' },
-      subtitleTextColor: { type: 'color', label: hu.heroFieldSubtitleTextColor, defaultValue: '#374151' },
-      subtitleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
-      imageUrl: { type: 'image', label: hu.heroFieldImageUrl, defaultValue: '', placeholder: 'https://example.com/image.jpg' },
+      title: { type: 'text', label: labels.heroFieldTitle, defaultValue: 'Amazing Hero Title', placeholder: 'Enter main headline' },
+      titleTextColor: { type: 'color', label: labels.heroFieldTitleTextColor, defaultValue: '#111827' },
+      titleFontFamily: { type: 'select', label: labels.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      subtitle: { type: 'textarea', label: labels.heroFieldSubtitle, defaultValue: 'This is a catchy subtitle.', placeholder: 'Enter supporting text' },
+      subtitleTextColor: { type: 'color', label: labels.heroFieldSubtitleTextColor, defaultValue: '#374151' },
+      subtitleFontFamily: { type: 'select', label: labels.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      imageUrl: { type: 'image', label: labels.heroFieldImageUrl, defaultValue: '', placeholder: 'https://example.com/image.jpg' },
       imageOverlay: {
         type: 'select',
-        label: hu.heroFieldImageOverlay,
+        label: labels.heroFieldImageOverlay,
         defaultValue: 'none',
         options: [
-          { label: hu.heroFieldImageOverlayNone, value: 'none' },
-          { label: hu.heroFieldImageOverlayDark, value: 'dark' }, // e.g., rgba(0,0,0,0.5)
-          { label: hu.heroFieldImageOverlayLight, value: 'light' }, // e.g., rgba(255,255,255,0.5)
+          { label: labels.heroFieldImageOverlayNone, value: 'none' },
+          { label: labels.heroFieldImageOverlayDark, value: 'dark' }, // e.g., rgba(0,0,0,0.5)
+          { label: labels.heroFieldImageOverlayLight, value: 'light' }, // e.g., rgba(255,255,255,0.5)
         ],
       },
       imageBlur: {
         type: 'select',
-        label: hu.heroFieldImageBlur,
+        label: labels.heroFieldImageBlur,
         defaultValue: 'none',
         options: [
-          { label: hu.heroFieldImageBlurNone, value: 'none' }, // 0px
-          { label: hu.heroFieldImageBlurSmall, value: 'sm' }, // 4px
-          { label: hu.heroFieldImageBlurMedium, value: 'md' }, // 8px
-          { label: hu.heroFieldImageBlurLarge, value: 'lg' }, // 12px
+          { label: labels.heroFieldImageBlurNone, value: 'none' }, // 0px
+          { label: labels.heroFieldImageBlurSmall, value: 'sm' }, // 4px
+          { label: labels.heroFieldImageBlurMedium, value: 'md' }, // 8px
+          { label: labels.heroFieldImageBlurLarge, value: 'lg' }, // 12px
         ],
       },
-      ctaText: { type: 'text', label: hu.heroFieldCtaButtonText, defaultValue: 'Learn More', placeholder: 'e.g., Shop Now' },
-      ctaLink: { type: 'text', label: hu.heroFieldCtaButtonLink, defaultValue: '#', placeholder: '/pricing' },
+      ctaText: { type: 'text', label: labels.heroFieldCtaButtonText, defaultValue: 'Learn More', placeholder: 'e.g., Shop Now' },
+      ctaLink: { type: 'text', label: labels.heroFieldCtaButtonLink, defaultValue: '#', placeholder: '/pricing' },
       buttonSize: {
         type: 'select',
-        label: hu.heroFieldButtonSize,
+        label: labels.heroFieldButtonSize,
         defaultValue: 'md',
         options: [
-          { label: hu.heroFieldButtonSizeSmall, value: 'sm' },
-          { label: hu.heroFieldButtonSizeMedium, value: 'md' },
-          { label: hu.heroFieldButtonSizeLarge, value: 'lg' },
+          { label: labels.heroFieldButtonSizeSmall, value: 'sm' },
+          { label: labels.heroFieldButtonSizeMedium, value: 'md' },
+          { label: labels.heroFieldButtonSizeLarge, value: 'lg' },
         ],
       },
-      buttonBackgroundColor: { type: 'color', label: hu.heroFieldButtonBackgroundColor, defaultValue: 'hsl(120 100% 50%)' }, // Neon green from memory
-      buttonTextColor: { type: 'color', label: hu.heroFieldButtonTextColor, defaultValue: '#000000' }, // Black for contrast on neon green
-      titleFontSize: { type: 'text', label: hu.heroFieldTitleFontSize, defaultValue: 'text-4xl', placeholder: 'e.g., text-4xl or 48px', description: hu.heroFieldTitleFontSizeDescription },
-      subtitleFontSize: { type: 'text', label: hu.heroFieldSubtitleFontSize, defaultValue: 'text-xl', placeholder: 'e.g., text-xl or 20px', description: hu.heroFieldSubtitleFontSizeDescription },
-      minHeightValue: { type: 'number', label: hu.heroFieldMinHeightValue, defaultValue: 300, min: 50, step: 10, placeholder: '300', description: hu.heroFieldMinHeightValueDescription },
+      buttonBackgroundColor: { type: 'color', label: labels.heroFieldButtonBackgroundColor, defaultValue: 'hsl(120 100% 50%)' }, // Neon green from memory
+      buttonTextColor: { type: 'color', label: labels.heroFieldButtonTextColor, defaultValue: '#000000' }, // Black for contrast on neon green
+      titleFontSize: { type: 'text', label: labels.heroFieldTitleFontSize, defaultValue: 'text-4xl', placeholder: 'e.g., text-4xl or 48px', description: labels.heroFieldTitleFontSizeDescription },
+      subtitleFontSize: { type: 'text', label: labels.heroFieldSubtitleFontSize, defaultValue: 'text-xl', placeholder: 'e.g., text-xl or 20px', description: labels.heroFieldSubtitleFontSizeDescription },
+      minHeightValue: { type: 'number', label: labels.heroFieldMinHeightValue, defaultValue: 300, min: 50, step: 10, placeholder: '300', description: labels.heroFieldMinHeightValueDescription },
       contentHorizontalAlign: {
         type: 'select',
-        label: hu.heroFieldContentHorizontalAlign,
+        label: labels.heroFieldContentHorizontalAlign,
         defaultValue: 'center',
         options: [
-          { label: hu.textFieldLeft, value: 'left' },
-          { label: hu.textFieldCenter, value: 'center' },
-          { label: hu.textFieldRight, value: 'right' },
+          { label: labels.textFieldLeft, value: 'left' },
+          { label: labels.textFieldCenter, value: 'center' },
+          { label: labels.textFieldRight, value: 'right' },
         ],
-        description: hu.heroFieldContentHorizontalAlignDescription,
+        description: labels.heroFieldContentHorizontalAlignDescription,
       },
       contentVerticalAlign: {
         type: 'select',
-        label: hu.heroFieldContentVerticalAlign,
+        label: labels.heroFieldContentVerticalAlign,
         defaultValue: 'center',
         options: [
-          { label: hu.alignTop, value: 'start' },
-          { label: hu.alignMiddle, value: 'center' },
-          { label: hu.alignBottom, value: 'end' },
+          { label: labels.alignTop, value: 'start' },
+          { label: labels.alignMiddle, value: 'center' },
+          { label: labels.alignBottom, value: 'end' },
         ],
-        description: hu.heroFieldContentVerticalAlignDescription,
+        description: labels.heroFieldContentVerticalAlignDescription,
       },
       padding: {
         type: 'group',
-        label: hu.fieldPaddingGroup,
+        label: labels.fieldPaddingGroup,
         fields: {
-          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingTop: { type: 'number', label: labels.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: labels.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: labels.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: labels.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
       margin: {
         type: 'group',
-        label: hu.fieldMarginGroup,
+        label: labels.fieldMarginGroup,
         fields: {
-          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginTop: { type: 'number', label: labels.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: labels.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: labels.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: labels.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
-      backgroundColor: { type: 'color', label: hu.heroFieldBackgroundColor, defaultValue: '#E5E7EB' }, // Fallback if no image
-      // textColor: { type: 'color', label: hu.heroFieldTextColor, defaultValue: '#1F2937' }, // General text color, potentially redundant now
+      backgroundColor: { type: 'color', label: labels.heroFieldBackgroundColor, defaultValue: '#E5E7EB' }, // Fallback if no image
+      // textColor: { type: 'color', label: labels.heroFieldTextColor, defaultValue: '#1F2937' }, // General text color, potentially redundant now
     },
   },
   text: {
     id: 'text',
-    name: hu.blockNameText,
+    name: labels.blockNameText,
     icon: Pilcrow,
     category: 'Content',
     render: TextBlock,
     fields: {
       content: { 
         type: 'richtext', 
-        label: hu.textFieldContent, 
+        label: labels.textFieldContent,
         defaultValue: '<p>Start writing your amazing content here. You can use <strong>bold</strong>, <em>italic</em>, and even <a href="#">links</a>.</p>'
       },
       alignment: {
         type: 'select',
-        label: hu.textFieldAlignment,
+        label: labels.textFieldAlignment,
         defaultValue: 'left',
         options: [
-          { label: hu.textFieldLeft, value: 'left' },
-          { label: hu.textFieldCenter, value: 'center' },
-          { label: hu.textFieldRight, value: 'right' },
-          { label: hu.textFieldJustify, value: 'justify' },
+          { label: labels.textFieldLeft, value: 'left' },
+          { label: labels.textFieldCenter, value: 'center' },
+          { label: labels.textFieldRight, value: 'right' },
+          { label: labels.textFieldJustify, value: 'justify' },
         ],
       },
       fontSizeNumeric: { 
         type: 'number', 
-        label: hu.textFieldFontSizeNumeric, 
+        label: labels.textFieldFontSizeNumeric,
         defaultValue: 16,
         placeholder: '16',
-        description: hu.descriptionSetFontSizeInPixels
+        description: labels.descriptionSetFontSizeInPixels
       },
-      contentFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
-      blockBackgroundColor: { type: 'color', label: hu.textFieldBlockBackgroundColor, defaultValue: 'transparent' },
+      contentFontFamily: { type: 'select', label: labels.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      blockBackgroundColor: { type: 'color', label: labels.textFieldBlockBackgroundColor, defaultValue: 'transparent' },
       textColor: { 
         type: 'color', 
-        label: hu.textFieldColor, 
+        label: labels.textFieldColor,
         defaultValue: '#374151', // approx text-gray-700
-        description: hu.descriptionSetTextColorOverride
+        description: labels.descriptionSetTextColorOverride
       },
       lineHeight: { 
         type: 'text', 
-        label: hu.textFieldLineHeight, 
+        label: labels.textFieldLineHeight,
         defaultValue: 'normal', 
         placeholder: 'e.g., 1.5 or normal', 
-        description: hu.textFieldLineHeightDescription
+        description: labels.textFieldLineHeightDescription
       },
       fontWeight: {
         type: 'select',
-        label: hu.textFieldFontWeight,
+        label: labels.textFieldFontWeight,
         defaultValue: 'normal',
         options: [
-          { label: hu.fontWeightThin, value: 100 },
-          { label: hu.fontWeightExtraLight, value: 200 },
-          { label: hu.fontWeightLight, value: 300 },
-          { label: hu.fontWeightNormalLabel, value: 'normal' }, // or 400
-          { label: hu.fontWeightMedium, value: 500 },
-          { label: hu.fontWeightSemiBold, value: 600 },
-          { label: hu.fontWeightBoldLabel, value: 'bold' }, // or 700
-          { label: hu.fontWeightExtraBold, value: 800 },
-          { label: hu.fontWeightBlack, value: 900 },
+          { label: labels.fontWeightThin, value: 100 },
+          { label: labels.fontWeightExtraLight, value: 200 },
+          { label: labels.fontWeightLight, value: 300 },
+          { label: labels.fontWeightNormalLabel, value: 'normal' }, // or 400
+          { label: labels.fontWeightMedium, value: 500 },
+          { label: labels.fontWeightSemiBold, value: 600 },
+          { label: labels.fontWeightBoldLabel, value: 'bold' }, // or 700
+          { label: labels.fontWeightExtraBold, value: 800 },
+          { label: labels.fontWeightBlack, value: 900 },
         ],
-        description: hu.textFieldFontWeightDescription,
+        description: labels.textFieldFontWeightDescription,
       },
       padding: {
         type: 'group',
-        label: hu.fieldPaddingGroup,
+        label: labels.fieldPaddingGroup,
         fields: {
-          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingTop: { type: 'number', label: labels.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: labels.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: labels.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: labels.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
       margin: {
         type: 'group',
-        label: hu.fieldMarginGroup,
+        label: labels.fieldMarginGroup,
         fields: {
-          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginTop: { type: 'number', label: labels.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: labels.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: labels.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: labels.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
       maxWidth: {
         type: 'select',
-        label: hu.textFieldMaxWidth,
+        label: labels.textFieldMaxWidth,
         defaultValue: 'max-w-none',
         options: [
-          { label: hu.textFieldMaxWidthNone, value: 'max-w-none' },
-          { label: hu.textFieldMaxWidthProse, value: 'max-w-prose' },
-          { label: hu.textFieldMaxWidthSmall, value: 'max-w-sm' },
-          { label: hu.textFieldMaxWidthMedium, value: 'max-w-md' },
-          { label: hu.textFieldMaxWidthLarge, value: 'max-w-lg' },
-          { label: hu.textFieldMaxWidthXL, value: 'max-w-xl' },
-          { label: hu.textFieldMaxWidth2XL, value: 'max-w-2xl' },
+          { label: labels.textFieldMaxWidthNone, value: 'max-w-none' },
+          { label: labels.textFieldMaxWidthProse, value: 'max-w-prose' },
+          { label: labels.textFieldMaxWidthSmall, value: 'max-w-sm' },
+          { label: labels.textFieldMaxWidthMedium, value: 'max-w-md' },
+          { label: labels.textFieldMaxWidthLarge, value: 'max-w-lg' },
+          { label: labels.textFieldMaxWidthXL, value: 'max-w-xl' },
+          { label: labels.textFieldMaxWidth2XL, value: 'max-w-2xl' },
         ],
-        description: hu.descriptionControlsMaxWidth
+        description: labels.descriptionControlsMaxWidth
       }
     },
   },
   productGrid: {
     id: 'productGrid',
-    name: hu.blockNameProductGrid,
+    name: labels.blockNameProductGrid,
     icon: Package,
     category: 'Commerce',
     render: ProductGridBlock,
     fields: {
-      title: { type: 'text', label: hu.productGridFieldTitle, defaultValue: 'Featured Products', placeholder: 'e.g., Our Bestsellers' },
-      titleColor: { type: 'color', label: hu.productGridFieldTitleColor, defaultValue: '#1F2937' },
-      titleFontFamily: { type: 'select', label: hu.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
-      blockBackgroundColor: { type: 'color', label: hu.productGridFieldBlockBackgroundColor, defaultValue: 'transparent' },
+      title: { type: 'text', label: labels.productGridFieldTitle, defaultValue: 'Featured Products', placeholder: 'e.g., Our Bestsellers' },
+      titleColor: { type: 'color', label: labels.productGridFieldTitleColor, defaultValue: '#1F2937' },
+      titleFontFamily: { type: 'select', label: labels.fieldFontFamily, defaultValue: defaultFontFamily, options: fontOptions },
+      blockBackgroundColor: { type: 'color', label: labels.productGridFieldBlockBackgroundColor, defaultValue: 'transparent' },
       columns: {
         type: 'select',
-        label: hu.productGridFieldProductsToShow,
+        label: labels.productGridFieldProductsToShow,
         defaultValue: 3,
         options: [
-          { label: hu.productGridFieldColumns2, value: 2 },
-          { label: hu.productGridFieldColumns3, value: 3 },
-          { label: hu.productGridFieldColumns4, value: 4 },
+          { label: labels.productGridFieldColumns2, value: 2 },
+          { label: labels.productGridFieldColumns3, value: 3 },
+          { label: labels.productGridFieldColumns4, value: 4 },
         ],
       },
       titleAlignment: {
         type: 'select',
-        label: hu.productGridFieldTitleAlignment,
+        label: labels.productGridFieldTitleAlignment,
         defaultValue: 'center',
         options: [
-          { label: hu.textFieldLeft, value: 'left' },
-          { label: hu.textFieldCenter, value: 'center' },
-          { label: hu.textFieldRight, value: 'right' },
+          { label: labels.textFieldLeft, value: 'left' },
+          { label: labels.textFieldCenter, value: 'center' },
+          { label: labels.textFieldRight, value: 'right' },
         ],
-        description: hu.productGridFieldTitleAlignmentDescription,
+        description: labels.productGridFieldTitleAlignmentDescription,
       },
-      productCardBackgroundColor: { type: 'color', label: hu.productGridFieldProductCardBackgroundColor, defaultValue: '#FFFFFF', description: hu.productGridFieldProductCardBackgroundColorDescription },
-      productNameColor: { type: 'color', label: hu.productGridFieldProductNameColor, defaultValue: '#111827', description: hu.productGridFieldProductNameColorDescription },
-      productPriceColor: { type: 'color', label: hu.productGridFieldProductPriceColor, defaultValue: '#4B5563', description: hu.productGridFieldProductPriceColorDescription },
+      productCardBackgroundColor: { type: 'color', label: labels.productGridFieldProductCardBackgroundColor, defaultValue: '#FFFFFF', description: labels.productGridFieldProductCardBackgroundColorDescription },
+      productNameColor: { type: 'color', label: labels.productGridFieldProductNameColor, defaultValue: '#111827', description: labels.productGridFieldProductNameColorDescription },
+      productPriceColor: { type: 'color', label: labels.productGridFieldProductPriceColor, defaultValue: '#4B5563', description: labels.productGridFieldProductPriceColorDescription },
       gap: {
         type: 'select',
-        label: hu.productGridFieldGap,
+        label: labels.productGridFieldGap,
         defaultValue: 'gap-6',
         options: [
           { label: 'Kicsi', value: 'gap-4' },
           { label: 'Közepes', value: 'gap-6' },
           { label: 'Nagy', value: 'gap-8' },
         ],
-        description: hu.descriptionSelectTailwindGap
+        description: labels.descriptionSelectTailwindGap
       },
       padding: {
         type: 'group',
-        label: hu.fieldPaddingGroup,
+        label: labels.fieldPaddingGroup,
         fields: {
-          paddingTop: { type: 'number', label: hu.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingRight: { type: 'number', label: hu.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingTop: { type: 'number', label: labels.fieldPaddingTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingRight: { type: 'number', label: labels.fieldPaddingRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingBottom: { type: 'number', label: labels.fieldPaddingBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          paddingLeft: { type: 'number', label: labels.fieldPaddingLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
       margin: {
         type: 'group',
-        label: hu.fieldMarginGroup,
+        label: labels.fieldMarginGroup,
         fields: {
-          marginTop: { type: 'number', label: hu.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginRight: { type: 'number', label: hu.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginBottom: { type: 'number', label: hu.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
-          marginLeft: { type: 'number', label: hu.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginTop: { type: 'number', label: labels.fieldMarginTop, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginRight: { type: 'number', label: labels.fieldMarginRight, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginBottom: { type: 'number', label: labels.fieldMarginBottom, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
+          marginLeft: { type: 'number', label: labels.fieldMarginLeft, defaultValue: 0, min: 0, step: 1, placeholder: '0' },
         }
       },
       products: {
         type: 'repeater',
-        label: hu.productGridProductsToShow,
+        label: labels.productGridProductsToShow,
         defaultValue: [
           { id: 'prod_1', name: 'Ergonomic Chair', imageUrl: 'https://via.placeholder.com/300x300/CCCCCC/FFFFFF?Text=Product+1', price: '$299.99', linkUrl: '#' },
           { id: 'prod_2', name: 'Wireless Mouse', imageUrl: 'https://via.placeholder.com/300x300/AAAAAA/FFFFFF?Text=Product+2', price: '$49.99', linkUrl: '#' },
           { id: 'prod_3', name: 'Mechanical Keyboard', imageUrl: 'https://via.placeholder.com/300x300/999999/FFFFFF?Text=Product+3', price: '$129.99', linkUrl: '#' },
         ],
         fields: {
-          id: { type: 'slug', label: hu.productGridFieldId, defaultValue: 'new-product', description: hu.descriptionProductGridFieldId },
-          name: { type: 'text', label: hu.productGridFieldName, defaultValue: 'New Product', placeholder: hu.productGridFieldNamePlaceholder },
-          imageUrl: { type: 'image', label: hu.productGridFieldImageUrl, defaultValue: 'https://via.placeholder.com/300?text=Image', placeholder: hu.productGridFieldImageUrlPlaceholder },
-          price: { type: 'text', label: hu.productGridFieldPrice, defaultValue: '$0.00', placeholder: hu.productGridFieldPricePlaceholder },
-          linkUrl: { type: 'text', label: hu.productGridFieldLinkUrl, defaultValue: '#', placeholder: hu.productGridFieldLinkUrlPlaceholder },
+          id: { type: 'slug', label: labels.productGridFieldId, defaultValue: 'new-product', description: labels.descriptionProductGridFieldId },
+          name: { type: 'text', label: labels.productGridFieldName, defaultValue: 'New Product', placeholder: labels.productGridFieldNamePlaceholder },
+          imageUrl: { type: 'image', label: labels.productGridFieldImageUrl, defaultValue: 'https://via.placeholder.com/300?text=Image', placeholder: labels.productGridFieldImageUrlPlaceholder },
+          price: { type: 'text', label: labels.productGridFieldPrice, defaultValue: '$0.00', placeholder: labels.productGridFieldPricePlaceholder },
+          linkUrl: { type: 'text', label: labels.productGridFieldLinkUrl, defaultValue: '#', placeholder: labels.productGridFieldLinkUrlPlaceholder },
         },
       },
     },
@@ -401,14 +401,14 @@ export const blockConfig: {
   // customHtml: { ... }
   grid: {
     id: 'grid',
-    name: hu.blockNameGrid,
+    name: labels.blockNameGrid,
     icon: LayoutDashboard,
     category: 'Layout',
     render: GridBlock,
     fields: {
       columns: { 
         type: 'number', 
-        label: hu.gridFieldColumns, 
+        label: labels.gridFieldColumns,
         defaultValue: 2, 
         min: 1, 
         max: 12, 
@@ -416,30 +416,30 @@ export const blockConfig: {
       },
       gap: { 
         type: 'number', 
-        label: hu.gridFieldGap, 
+        label: labels.gridFieldGap,
         defaultValue: 16, 
         min: 0, 
         step: 1 
       },
       verticalAlign: {
         type: 'select',
-        label: hu.gridFieldVerticalAlign,
+        label: labels.gridFieldVerticalAlign,
         defaultValue: 'start',
         options: [
-          { label: hu.alignTop, value: 'start' },
-          { label: hu.alignMiddle, value: 'center' },
-          { label: hu.alignBottom, value: 'end' },
+          { label: labels.alignTop, value: 'start' },
+          { label: labels.alignMiddle, value: 'center' },
+          { label: labels.alignBottom, value: 'end' },
         ],
       },
       horizontalAlign: {
         type: 'select',
-        label: hu.gridFieldHorizontalAlign,
+        label: labels.gridFieldHorizontalAlign,
         defaultValue: 'stretch',
         options: [
-          { label: hu.alignLeft, value: 'start' }, // Assuming hu.alignLeft exists
-          { label: hu.alignCenter, value: 'center' }, // Assuming hu.alignCenter exists
-          { label: hu.alignRight, value: 'end' }, // Assuming hu.alignRight exists
-          { label: hu.alignStretch, value: 'stretch' },
+          { label: labels.alignLeft, value: 'start' }, // Assuming labels.alignLeft exists
+          { label: labels.alignCenter, value: 'center' }, // Assuming labels.alignCenter exists
+          { label: labels.alignRight, value: 'end' }, // Assuming labels.alignRight exists
+          { label: labels.alignStretch, value: 'stretch' },
         ],
       },
       // childBlockIds is managed internally, not directly edited as a field here
@@ -450,22 +450,22 @@ export const blockConfig: {
   // New Layout Blocks
   columns: {
     id: 'columns',
-    name: hu.blockNameColumns || 'Columns',
+    name: labels.blockNameColumns || 'Columns',
     icon: Columns,
     category: 'Layout',
     render: ColumnsBlock,
     fields: {
-      columns: { type: 'number', label: hu.columnsFieldCount || 'Number of Columns', defaultValue: 2, min: 1, max: 6, step: 1 },
-      gap: { type: 'number', label: hu.columnsFieldGap || 'Gap (px)', defaultValue: 16, min: 0, step: 1 },
+      columns: { type: 'number', label: labels.columnsFieldCount || 'Number of Columns', defaultValue: 2, min: 1, max: 6, step: 1 },
+      gap: { type: 'number', label: labels.columnsFieldGap || 'Gap (px)', defaultValue: 16, min: 0, step: 1 },
       verticalAlign: {
         type: 'select',
-        label: hu.columnsFieldVerticalAlign || 'Vertical Align',
+        label: labels.columnsFieldVerticalAlign || 'Vertical Align',
         defaultValue: 'start',
         options: [
-          { label: hu.alignTop || 'Top', value: 'start' },
-          { label: hu.alignMiddle || 'Middle', value: 'center' },
-          { label: hu.alignBottom || 'Bottom', value: 'end' },
-          { label: hu.alignStretch || 'Stretch', value: 'stretch' },
+          { label: labels.alignTop || 'Top', value: 'start' },
+          { label: labels.alignMiddle || 'Middle', value: 'center' },
+          { label: labels.alignBottom || 'Bottom', value: 'end' },
+          { label: labels.alignStretch || 'Stretch', value: 'stretch' },
         ],
       },
     },
@@ -474,40 +474,40 @@ export const blockConfig: {
 
   container: {
     id: 'container',
-    name: hu.blockNameContainer || 'Container',
+    name: labels.blockNameContainer || 'Container',
     icon: Box,
     category: 'Layout',
     render: ContainerBlock,
     fields: {
       background: {
         type: 'group',
-        label: hu.containerFieldBackgroundGroup || 'Background',
+        label: labels.containerFieldBackgroundGroup || 'Background',
         fields: {
-          backgroundColor: { type: 'color', label: hu.containerFieldBackgroundColor || 'Background Color', defaultValue: 'transparent' },
-          backgroundImageUrl: { type: 'image', label: hu.containerFieldBackgroundImageUrl || 'Background Image URL', defaultValue: '', placeholder: 'https://example.com/image.jpg' },
-          backgroundSize: { type: 'select', label: hu.containerFieldBackgroundSize || 'Background Size', defaultValue: 'cover', options: [ { label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }, { label: 'Auto', value: 'auto' } ] },
-          backgroundPosition: { type: 'text', label: hu.containerFieldBackgroundPosition || 'Background Position', defaultValue: 'center center', placeholder: 'e.g., center top' },
-          backgroundRepeat: { type: 'select', label: hu.containerFieldBackgroundRepeat || 'Background Repeat', defaultValue: 'no-repeat', options: [ { label: 'No Repeat', value: 'no-repeat' }, { label: 'Repeat', value: 'repeat' }, { label: 'Repeat X', value: 'repeat-x' }, { label: 'Repeat Y', value: 'repeat-y' } ] },
+          backgroundColor: { type: 'color', label: labels.containerFieldBackgroundColor || 'Background Color', defaultValue: 'transparent' },
+          backgroundImageUrl: { type: 'image', label: labels.containerFieldBackgroundImageUrl || 'Background Image URL', defaultValue: '', placeholder: 'https://example.com/image.jpg' },
+          backgroundSize: { type: 'select', label: labels.containerFieldBackgroundSize || 'Background Size', defaultValue: 'cover', options: [ { label: 'Cover', value: 'cover' }, { label: 'Contain', value: 'contain' }, { label: 'Auto', value: 'auto' } ] },
+          backgroundPosition: { type: 'text', label: labels.containerFieldBackgroundPosition || 'Background Position', defaultValue: 'center center', placeholder: 'e.g., center top' },
+          backgroundRepeat: { type: 'select', label: labels.containerFieldBackgroundRepeat || 'Background Repeat', defaultValue: 'no-repeat', options: [ { label: 'No Repeat', value: 'no-repeat' }, { label: 'Repeat', value: 'repeat' }, { label: 'Repeat X', value: 'repeat-x' }, { label: 'Repeat Y', value: 'repeat-y' } ] },
         }
       },
       padding: {
         type: 'group',
-        label: hu.containerFieldPaddingGroup || 'Padding (px)',
+        label: labels.containerFieldPaddingGroup || 'Padding (px)',
         fields: {
-          paddingTop: { type: 'number', label: hu.fieldPaddingTop || 'Top', defaultValue: 16, min: 0, step: 1 },
-          paddingBottom: { type: 'number', label: hu.fieldPaddingBottom || 'Bottom', defaultValue: 16, min: 0, step: 1 },
-          paddingLeft: { type: 'number', label: hu.fieldPaddingLeft || 'Left', defaultValue: 16, min: 0, step: 1 },
-          paddingRight: { type: 'number', label: hu.fieldPaddingRight || 'Right', defaultValue: 16, min: 0, step: 1 },
+          paddingTop: { type: 'number', label: labels.fieldPaddingTop || 'Top', defaultValue: 16, min: 0, step: 1 },
+          paddingBottom: { type: 'number', label: labels.fieldPaddingBottom || 'Bottom', defaultValue: 16, min: 0, step: 1 },
+          paddingLeft: { type: 'number', label: labels.fieldPaddingLeft || 'Left', defaultValue: 16, min: 0, step: 1 },
+          paddingRight: { type: 'number', label: labels.fieldPaddingRight || 'Right', defaultValue: 16, min: 0, step: 1 },
         }
       },
       sizing: {
         type: 'group',
-        label: hu.containerFieldSizingGroup || 'Sizing & Alignment',
+        label: labels.containerFieldSizingGroup || 'Sizing & Alignment',
         fields: {
-          maxWidth: { type: 'text', label: hu.containerFieldMaxWidth || 'Max Width', defaultValue: '100%', placeholder: 'e.g., 1200px or 100%' },
-          minHeight: { type: 'text', label: hu.containerFieldMinHeight || 'Min Height', defaultValue: 'auto', placeholder: 'e.g., 300px or auto' },
-          verticalAlign: { type: 'select', label: hu.containerFieldVerticalAlign || 'Content Vertical Align', defaultValue: 'start', options: [ { label: hu.alignTop || 'Top', value: 'start' }, { label: hu.alignMiddle || 'Middle', value: 'center' }, { label: hu.alignBottom || 'Bottom', value: 'end' } ] },
-          horizontalAlign: { type: 'select', label: hu.containerFieldHorizontalAlign || 'Content Horizontal Align', defaultValue: 'stretch', options: [ { label: hu.alignLeft || 'Left', value: 'start' }, { label: hu.alignCenter || 'Center', value: 'center' }, { label: hu.alignRight || 'Right', value: 'end' }, { label: hu.alignStretch || 'Stretch', value: 'stretch' } ] },
+          maxWidth: { type: 'text', label: labels.containerFieldMaxWidth || 'Max Width', defaultValue: '100%', placeholder: 'e.g., 1200px or 100%' },
+          minHeight: { type: 'text', label: labels.containerFieldMinHeight || 'Min Height', defaultValue: 'auto', placeholder: 'e.g., 300px or auto' },
+          verticalAlign: { type: 'select', label: labels.containerFieldVerticalAlign || 'Content Vertical Align', defaultValue: 'start', options: [ { label: labels.alignTop || 'Top', value: 'start' }, { label: labels.alignMiddle || 'Middle', value: 'center' }, { label: labels.alignBottom || 'Bottom', value: 'end' } ] },
+          horizontalAlign: { type: 'select', label: labels.containerFieldHorizontalAlign || 'Content Horizontal Align', defaultValue: 'stretch', options: [ { label: labels.alignLeft || 'Left', value: 'start' }, { label: labels.alignCenter || 'Center', value: 'center' }, { label: labels.alignRight || 'Right', value: 'end' }, { label: labels.alignStretch || 'Stretch', value: 'stretch' } ] },
         }
       },
     },
@@ -516,28 +516,28 @@ export const blockConfig: {
 
   spacer: {
     id: 'spacer',
-    name: hu.blockNameSpacer || 'Spacer',
+    name: labels.blockNameSpacer || 'Spacer',
     icon: ArrowDownUp,
     category: 'Layout',
     render: SpacerBlock,
     fields: {
-      height: { type: 'number', label: hu.spacerFieldHeight || 'Height (px)', defaultValue: 20, min: 1, step: 1 },
+      height: { type: 'number', label: labels.spacerFieldHeight || 'Height (px)', defaultValue: 20, min: 1, step: 1 },
     },
   },
 
   divider: {
     id: 'divider',
-    name: hu.blockNameDivider || 'Divider',
+    name: labels.blockNameDivider || 'Divider',
     icon: MinusIcon,
     category: 'Layout',
     render: DividerBlock,
     fields: {
-      color: { type: 'color', label: hu.dividerFieldColor || 'Color', defaultValue: '#cccccc' },
-      thickness: { type: 'number', label: hu.dividerFieldThickness || 'Thickness (px)', defaultValue: 1, min: 1, step: 1 },
-      style: { type: 'select', label: hu.dividerFieldStyle || 'Style', defaultValue: 'solid', options: [ { label: 'Solid', value: 'solid' }, { label: 'Dashed', value: 'dashed' }, { label: 'Dotted', value: 'dotted' } ] },
-      width: { type: 'text', label: hu.dividerFieldWidth || 'Width', defaultValue: '100%', placeholder: 'e.g., 50% or 100px' },
-      marginTop: { type: 'number', label: hu.dividerFieldMarginTop || 'Margin Top (px)', defaultValue: 16, min: 0, step: 1 },
-      marginBottom: { type: 'number', label: hu.dividerFieldMarginBottom || 'Margin Bottom (px)', defaultValue: 16, min: 0, step: 1 },
+      color: { type: 'color', label: labels.dividerFieldColor || 'Color', defaultValue: '#cccccc' },
+      thickness: { type: 'number', label: labels.dividerFieldThickness || 'Thickness (px)', defaultValue: 1, min: 1, step: 1 },
+      style: { type: 'select', label: labels.dividerFieldStyle || 'Style', defaultValue: 'solid', options: [ { label: 'Solid', value: 'solid' }, { label: 'Dashed', value: 'dashed' }, { label: 'Dotted', value: 'dotted' } ] },
+      width: { type: 'text', label: labels.dividerFieldWidth || 'Width', defaultValue: '100%', placeholder: 'e.g., 50% or 100px' },
+      marginTop: { type: 'number', label: labels.dividerFieldMarginTop || 'Margin Top (px)', defaultValue: 16, min: 0, step: 1 },
+      marginBottom: { type: 'number', label: labels.dividerFieldMarginBottom || 'Margin Bottom (px)', defaultValue: 16, min: 0, step: 1 },
     },
   }
 };

@@ -1,3 +1,4 @@
+import { localize } from '@/locales';
 import React from 'react';
 import { useBlockEditorStore, getBlockConfigByType } from '@/store/useBlockEditorStore'; // Removed BlockInstance, storeUpdateBlockProps
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
@@ -104,7 +105,7 @@ const SortableChildItem: React.FC<SortableChildItemProps> = ({ blockId, placehol
       
       {(selectedBlockId === block.id || isDragging) && (
         <div className="absolute top-1 right-1 z-10 flex gap-1">
-          <button title="Másolat készítése" aria-label="Másolat készítése"
+          <button title={localize('Másolat készítése', 'Duplicate block')} aria-label={localize('Másolat készítése', 'Duplicate block')}
             className="flex items-center justify-center bg-zinc-800 text-white w-5 h-5 rounded-full"
             onClick={event => { event.stopPropagation(); duplicate(block.id); }}>
             <Copy size={12} />

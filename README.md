@@ -1,8 +1,8 @@
 # Block Editor
 
-[Try the editor in your browser](https://ldaniel2726.github.io/block-editor/)
+[English demo](https://ldaniel2726.github.io/block-editor/?lang=en) · [Magyar demó](https://ldaniel2726.github.io/block-editor/)
 
-Build a page from reusable blocks, rearrange them on the canvas and inspect the layout at phone, tablet and desktop widths. The editor runs in the browser and has a Hungarian interface.
+Build a page from reusable blocks, rearrange them on the canvas and inspect the layout at phone, tablet and desktop widths. The editor runs in the browser and supports English and Hungarian. Switch languages with EN or HU after saving your work. The page reloads, clearing undo history while keeping the saved content.
 
 ![Editing the hero of a sample Budapest event page, with the block palette on the left and properties on the right](docs/editor.png)
 
@@ -24,7 +24,11 @@ Open [localhost:3000](http://localhost:3000). Add a **Banner Szakasz** (hero) an
 - **Mentve** confirms a successful write. If a write fails, keep the tab open, free up browser storage and retry with **Mentés**.
 - If the editor cannot read a draft, it pauses writes to protect the original data. Back up the `block-editor-storage` entry before repairing or resetting it.
 
-There is one draft per origin. Browser profiles, devices and development ports have separate storage. Clearing site data removes the draft. The editor has no publishing service or cloud sync.
+Use **File → Save as** for named local copies. Restore one by clicking its name. **JSON** downloads an editable backup, even with auto-save off. Use **File → Import JSON** to reopen a trusted backup (up to 5 MB and 1,000 blocks).
+
+Choose **Preview → HTML** to download a static page with embedded styles. Remote images still need a network connection. Keep a JSON backup for further editing.
+
+There is one active draft per origin, plus any named copies. Browser profiles, devices and development ports have separate storage. Clearing site data removes all local copies. The editor has no publishing service or cloud sync.
 
 ## Development
 

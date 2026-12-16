@@ -3,7 +3,7 @@ import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { BlockComponentProps } from '@/blockConfig';
 import SortableChildItem from '@/components/editor/SortableChildItem';
 import Placeholder from '@/components/editor/Placeholder'; // Added
-import { hu } from '@/locales/hu'; // Added import
+import { labels } from '@/locales'; // Added import
 import { PlaceholderInfo } from '@/types'; // Imported from centralized types
 
 // Props specific to this block
@@ -104,7 +104,7 @@ const ColumnsBlock: React.FC<ColumnsBlockProps & BlockComponentProps> = (combine
         </SortableContext>
       ) : (
         <div style={{ gridColumn: `span ${columns > 0 ? columns : 1}` }}>
-          <div data-editor-hint="" className="text-center text-gray-500 py-8 col-span-full">{hu.columnsNoChildren}</div>
+          <div data-editor-hint="" className="text-center text-gray-500 py-8 col-span-full">{labels.columnsNoChildren}</div>
         </div>
       )}
     </div>

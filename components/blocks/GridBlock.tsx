@@ -1,3 +1,4 @@
+import { localize } from '@/locales';
 import { SortableContext, rectSortingStrategy } from '@dnd-kit/sortable';
 import SortableChildItem from '@/components/editor/SortableChildItem';
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
@@ -50,7 +51,7 @@ const GridBlock: React.FC<GridBlockProps & BlockComponentProps> = ({
           {childBlockIds.map(id => <SortableChildItem key={id} blockId={id} />)}
         </SortableContext>
       ) : !preview && (
-        <div className="col-span-full p-4 text-center text-gray-500">Húzz ide egy blokkot.</div>
+        <div className="col-span-full p-4 text-center text-gray-500">{localize('Húzz ide egy blokkot.', 'Drag a block here.')}</div>
       ))}
     </div>
   );

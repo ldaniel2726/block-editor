@@ -1,3 +1,4 @@
+import { localize } from '@/locales';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { blockConfig } from '@/blockConfig';
 import { useBlockEditorStore as editor, type BlockInstance } from '@/store/useBlockEditorStore';
@@ -36,15 +37,15 @@ export default function Layers() {
               selectBlock(id);
               document.querySelector('main [data-block-id="' + CSS.escape(id) + '"]')?.scrollIntoView({ block: 'center' });
             }}>{i + 1}. {blockConfig[block.type].name}</button>
-          <button title="Feljebb" className="p-1 disabled:opacity-25" disabled={!i} onClick={() => move(block, -1)}><ArrowUp size={15}/></button>
-          <button title="Lejjebb" className="p-1 disabled:opacity-25" disabled={i === ids.length - 1} onClick={() => move(block, 1)}><ArrowDown size={15}/></button>
+          <button title={localize('Feljebb', 'Move up')} className="p-1 disabled:opacity-25" disabled={!i} onClick={() => move(block, -1)}><ArrowUp size={15}/></button>
+          <button title={localize('Lejjebb', 'Move down')} className="p-1 disabled:opacity-25" disabled={i === ids.length - 1} onClick={() => move(block, 1)}><ArrowDown size={15}/></button>
         </div>
         {block.props.childBlockIds?.length > 0 && <ol>{rows(block.props.childBlockIds, level + 1)}</ol>}
       </li>;
     });
   }
-  return blocks.length ? <nav className="mt-5 border-t border-zinc-700 pt-4" aria-label="Oldalszerkezet">
-    <h3 className="font-semibold mb-2">Oldalszerkezet</h3>
+  return blocks.length ? <nav className="mt-5 border-t border-zinc-700 pt-4" aria-label={localize('Oldalszerkezet', 'Page outline')}>
+    <h3 className="font-semibold mb-2">{localize('Oldalszerkezet', 'Page outline')}</h3>
     <ol>{rows(blocks.filter(block => !block.parentId).map(block => block.id))}</ol>
   </nav> : null;
 }
