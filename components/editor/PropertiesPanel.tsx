@@ -380,7 +380,7 @@ const PropertiesPanel: React.FC = () => {
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
               {field.label || hu.defaultFieldLabel(fieldName)}
             </label>
-            <RichTextEditor
+            <RichTextEditor key={selectedBlockId}
               content={currentValue as string}
               onChange={(newContent) => handleInputChange(fieldName, newContent, groupName)}
               className="bg-white text-zinc-900 min-h-[150px]"
