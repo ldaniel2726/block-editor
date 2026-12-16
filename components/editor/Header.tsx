@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"; // Added for shadcn/ui Button (
 import { useEditorSettingsStore } from '../../store/useEditorSettingsStore';
 import { saveDocument, useSaveStatus } from '@/store/documentStorage';
 import { hu } from '@/locales/hu';
+import Backup from './Backup';
 
 const Header: React.FC = () => {
   const {
@@ -69,6 +70,7 @@ const Header: React.FC = () => {
         <span role="status" className={`text-xs ${status === 'error' ? 'text-red-600' : textColorClasses}`}>
           {hu.saveStatus[status]}
         </span>
+        {!isPreviewMode && <Backup />}
       </div>
 
       <div className="flex items-center space-x-2">
