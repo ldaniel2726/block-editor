@@ -3,7 +3,7 @@ import { useBlockEditorStore, getBlockConfigByType } from '@/store/useBlockEdito
 import { FieldDefinition } from '@/blockConfig';
 import RichTextEditor from './RichTextEditor';
 import Image from 'next/image';
-import { hu } from '@/locales/hu';
+import { labels } from '@/locales';
 
 const PropertiesPanel: React.FC = () => {
   const { selectedBlockId, blocks, updateBlockProps, selectBlock } = useBlockEditorStore();
@@ -55,8 +55,8 @@ const PropertiesPanel: React.FC = () => {
   if (!selectedBlockId) {
     return (
       <div className="w-80 text-gray-200 bg-zinc-900 p-4 border-l border-zinc-600">
-        <h3 className="text-lg font-semibold mb-4">{hu.properties}</h3>
-        <p className="text-zinc-200">{hu.selectBlockToEdit}</p>
+        <h3 className="text-lg font-semibold mb-4">{labels.properties}</h3>
+        <p className="text-zinc-200">{labels.selectBlockToEdit}</p>
       </div>
     );
   }
@@ -67,7 +67,7 @@ const PropertiesPanel: React.FC = () => {
     selectBlock(null); // Clear selection if block not found
     return (
       <div className="w-80 text-gray-200 bg-zinc-900 p-4 border-l border-zinc-600">
-        <p className="text-red-500">{hu.errorSelectedBlockNotFound}</p>
+        <p className="text-red-500">{labels.errorSelectedBlockNotFound}</p>
       </div>
     );
   }
@@ -76,7 +76,7 @@ const PropertiesPanel: React.FC = () => {
   if (!blockConfig) {
     return (
       <div className="w-80 text-gray-200 bg-zinc-900 p-4 border-l border-zinc-600">
-        <p className="text-red-500">{hu.errorConfigNotFoundForBlock(selectedBlock.type)}</p>
+        <p className="text-red-500">{labels.errorConfigNotFoundForBlock(selectedBlock.type)}</p>
       </div>
     );
   }
@@ -113,7 +113,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-2">
             <label htmlFor={inputId} className="block text-xs font-medium text-gray-300 mb-0.5">
-              {itemField.label || hu.defaultFieldLabel(itemFieldName)}
+              {itemField.label || labels.defaultFieldLabel(itemFieldName)}
             </label>
             <input
               type={itemField.type === 'number' ? 'number' : 'text'}
@@ -131,7 +131,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-2">
             <label htmlFor={`${inputId}-text`} className="block text-xs font-medium text-gray-300 mb-0.5">
-              {itemField.label || hu.defaultFieldLabel(itemFieldName)}
+              {itemField.label || labels.defaultFieldLabel(itemFieldName)}
             </label>
             <div className="flex items-center space-x-2">
               <input
@@ -177,7 +177,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-2">
             <label htmlFor={inputId} className="block text-xs font-medium text-gray-300 mb-0.5">
-              {itemField.label || hu.defaultFieldLabel(itemFieldName)}
+              {itemField.label || labels.defaultFieldLabel(itemFieldName)}
             </label>
             <input
               type="text"
@@ -192,7 +192,7 @@ const PropertiesPanel: React.FC = () => {
               <div className="relative mt-2 w-full max-h-32 h-32 border rounded border-zinc-600 overflow-hidden">
                 <Image 
                   src={currentValue} 
-                  alt={itemField.label || hu.defaultFieldLabel(itemFieldName)} 
+                  alt={itemField.label || labels.defaultFieldLabel(itemFieldName)}
                   layout="fill" 
                   objectFit="contain" 
                 />
@@ -204,7 +204,7 @@ const PropertiesPanel: React.FC = () => {
          return (
           <div key={keyId} className="mb-2">
             <label htmlFor={inputId} className="block text-xs font-medium text-gray-300 mb-0.5">
-              {itemField.label || hu.defaultFieldLabel(itemFieldName)}
+              {itemField.label || labels.defaultFieldLabel(itemFieldName)}
             </label>
             <select
               id={inputId}
@@ -242,7 +242,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <input
               type="text"
@@ -259,7 +259,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <input
               type="number"
@@ -279,7 +279,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={`${inputId}-text`} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <div className="flex items-center space-x-2">
               <input
@@ -332,7 +332,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <select
               id={inputId}
@@ -361,7 +361,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <textarea
               id={inputId}
@@ -378,7 +378,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <RichTextEditor key={selectedBlockId}
               content={currentValue as string}
@@ -392,7 +392,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4 p-3 border border-zinc-700 rounded-md bg-zinc-900">
             <h4 className="text-md font-semibold text-gray-100 mb-3 select-none">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </h4>
             {field.type === 'group' && field.fields && 
               Object.entries(field.fields).map(([subFieldName, subField]) => {
@@ -405,7 +405,7 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4">
             <label htmlFor={inputId} className="block text-sm font-medium text-gray-200 mb-1">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </label>
             <input
               type="text" // Simple text input for URL
@@ -413,13 +413,13 @@ const PropertiesPanel: React.FC = () => {
               value={currentValue}
               onChange={(e) => handleInputChange(fieldName, e.target.value, groupName)}
               className="mt-1 block w-full px-3 py-2 border border-zinc-600 bg-zinc-900 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
-              placeholder={field.placeholder || hu.enterImageUrl}
+              placeholder={field.placeholder || labels.enterImageUrl}
             />
             {currentValue && typeof currentValue === 'string' && currentValue.startsWith('http') && (
               <div className="relative mt-2 w-full max-h-32 h-32 border rounded border-zinc-600 overflow-hidden">
                 <Image 
                   src={currentValue} 
-                  alt={field.label || hu.defaultFieldLabel(fieldName)} 
+                  alt={field.label || labels.defaultFieldLabel(fieldName)}
                   layout="fill" 
                   objectFit="contain" 
                 />
@@ -433,14 +433,14 @@ const PropertiesPanel: React.FC = () => {
         return (
           <div key={keyId} className="mb-4 p-3 border border-zinc-700 rounded-md bg-zinc-800">
             <h4 className="text-md font-semibold text-gray-100 mb-3 select-none">
-              {field.label || hu.defaultFieldLabel(fieldName)}
+              {field.label || labels.defaultFieldLabel(fieldName)}
             </h4>
             {items.map((item, index) => (
               <div key={item._tempId || `${keyId}-item-${index}`} className="mb-3 p-3 border border-zinc-600 rounded-md bg-zinc-900 relative">
                 <button 
                   onClick={() => handleRemoveItem(fieldName, index)}
                   className="absolute top-2 right-2 bg-red-600 text-white p-1 rounded-full text-xs w-5 h-5 flex items-center justify-center hover:bg-red-700 z-10"
-                  aria-label={hu.removeItem}
+                  aria-label={labels.removeItem}
                 >
                   X
                 </button>
@@ -454,7 +454,7 @@ const PropertiesPanel: React.FC = () => {
               onClick={() => handleAddItem(fieldName, field)}
               className="mt-2 px-3 py-1.5 bg-green-600 text-white rounded-md hover:bg-green-700 text-sm"
             >
-              {hu.addItem}
+              {labels.addItem}
             </button>
             {field.description && <p className="mt-2 text-xs text-gray-200">{field.description}</p>}
           </div>
@@ -462,7 +462,7 @@ const PropertiesPanel: React.FC = () => {
       default:
         return (
           <div key={keyId} className="mb-4">
-            <p className="text-sm text-orange-400">{hu.unsupportedFieldType(field.type, fieldName)}</p>
+            <p className="text-sm text-orange-400">{labels.unsupportedFieldType(field.type, fieldName)}</p>
           </div>
         );
     }
@@ -470,7 +470,7 @@ const PropertiesPanel: React.FC = () => {
 
   return (
     <div className="w-80 text-gray-200 bg-zinc-900 p-6 pt-0 border-l border-zinc-600 h-screen overflow-y-auto">
-      <h3 className="text-xl font-semibold mb-6 sticky top-0 bg-zinc-900 pt-6 pb-4 border-b border-zinc-600 z-50">{hu.editTitle(blockConfig.name)}</h3>
+      <h3 className="text-xl font-semibold mb-6 sticky top-0 bg-zinc-900 pt-6 pb-4 border-b border-zinc-600 z-50">{labels.editTitle(blockConfig.name)}</h3>
       <div className="mt-4">
         {Object.entries(blockConfig.fields).map(([fieldName, fieldDef]) => 
           renderField(fieldName, fieldDef as FieldDefinition)

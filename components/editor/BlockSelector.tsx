@@ -1,7 +1,7 @@
 import Layers from './Layers';
 import React from 'react';
 import { useBlockEditorStore, type BlockType } from '@/store/useBlockEditorStore';
-import { hu } from '@/locales/hu';
+import { labels, localize } from '@/locales';
 import { blockConfig } from '@/blockConfig';
 import Templates from './Templates';
 import { PlusCircle } from 'lucide-react';
@@ -18,13 +18,13 @@ const BlockSelector: React.FC = () => {
 
   return (
     <div className="w-64 bg-zinc-900 p-4 text-gray-100 border-r border-zinc-950 h-screen overflow-y-auto">
-      <h3 className="text-lg font-semibold mb-4">{hu.addBlocksTitle}</h3>
+      <h3 className="text-lg font-semibold mb-4">{labels.addBlocksTitle}</h3>
       <Templates />
-      <input type="search" aria-label="Blokk keresése" placeholder="Blokk keresése…"
+      <input type="search" aria-label={localize('Blokk keresése', 'Search blocks')} placeholder={localize('Blokk keresése…', 'Search blocks…')}
         className="mb-3 w-full rounded border border-zinc-600 bg-zinc-800 px-3 py-2 text-sm"
         value={query} onChange={event => setQuery(event.target.value)}
         onKeyDown={event => { if (event.key === 'Escape') setQuery(''); }} />
-      {!choices.length && <p className="text-sm text-zinc-300">Nincs találat.</p>}
+      {!choices.length && <p className="text-sm text-zinc-300">{localize('Nincs találat.', 'No matching blocks.')}</p>}
       <div className="space-y-2">
         {choices.map(([type, config]) => (
           <button

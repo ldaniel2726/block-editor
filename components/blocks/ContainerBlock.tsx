@@ -5,7 +5,7 @@ import { PlaceholderInfo } from '@/types';
 
 import SortableChildItem from '@/components/editor/SortableChildItem';
 import Placeholder from '@/components/editor/Placeholder'; 
-import { hu } from '@/locales/hu';
+import { labels } from '@/locales';
 
 export interface ContainerBlockProps {
   backgroundColor?: string;
@@ -134,7 +134,7 @@ const ContainerBlock: React.FC<ContainerBlockProps & BlockComponentProps> = (com
           </div>
         </SortableContext>
       ) : (
-        <div data-editor-hint="" className="text-center text-gray-500 py-8">{hu.containerNoChildren}</div>
+        <div data-editor-hint="" className="text-center text-gray-500 py-8">{labels.containerNoChildren}</div>
       )}
     </div>
   );

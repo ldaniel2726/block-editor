@@ -1,3 +1,4 @@
+import { localize } from '@/locales';
 import { useState } from 'react';
 import { useBlockEditorStore } from '@/store/useBlockEditorStore';
 import { download } from '@/lib/download';
@@ -40,6 +41,6 @@ export default function ExportPage() {
     download('page.html', 'text/html', '<!doctype html>\n' + output.documentElement.outerHTML);
   }
   return <button title="HTML export" className="p-2 text-sm disabled:opacity-40" disabled={!blocks.length} onClick={exportPage}>
-    {failed ? 'Betöltés… Újra' : 'HTML ↓'}
+    {failed ? localize('Betöltés… Újra', 'Loading… Retry') : 'HTML ↓'}
   </button>;
 }

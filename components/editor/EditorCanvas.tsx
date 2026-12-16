@@ -8,7 +8,7 @@ import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-ki
 import SortableChildItem from './SortableChildItem';
 import Placeholder from './Placeholder'; // Corrected import
 import { PlaceholderInfo } from '@/types'; // Ensured path
-import { hu } from "@/locales/hu";
+import { labels } from "@/locales";
 // ScrollArea import removed as it's unused
 
 // Component to render the content of the DragOverlay
@@ -525,7 +525,7 @@ const EditorCanvas: React.FC = () => {
             } else if (topLevelBlocksToRender.length === 0 && (!placeholderInfo || placeholderInfo.targetParentId !== null)) {
                // Canvas is empty and no placeholder for root (placeholder might be for a child context not rendered here)
                 return (
-                  <div className="text-center text-gray-500 py-12">{hu.editorIsEmpty}</div>
+                  <div className="text-center text-gray-500 py-12">{labels.editorIsEmpty}</div>
                 );
             }
             return itemsToRender; // Fallback, should be covered by above logic
