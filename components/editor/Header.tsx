@@ -5,6 +5,7 @@ import { Save, Eye, Smartphone, Tablet, Monitor } from 'lucide-react';
 import { Switch } from "@/components/ui/switch"; // Added for shadcn/ui Switch
 import { Button } from "@/components/ui/button"; // Added for shadcn/ui Button (for Save button)
 import { useEditorSettingsStore } from '../../store/useEditorSettingsStore';
+import { saveDocument, useSaveStatus } from '@/store/documentStorage';
 import { hu } from '@/locales/hu';
 
 const Header: React.FC = () => {
@@ -33,12 +34,7 @@ const Header: React.FC = () => {
 
   const activeDeviceViewClasses = 'bg-green-600 text-white hover:bg-green-800'; // Neon green for active
 
-  // handleSave remains a local function for now
-  const handleSave = () => {
-    console.log('Save action triggered');
-    // Implement save logic here
-  };
-
+  const status = useSaveStatus();
 
   return (
     <header className={`p-2 flex items-center justify-between shadow-md sticky top-0 z-50 ${headerThemeClasses}`}>
@@ -55,18 +51,22 @@ const Header: React.FC = () => {
         </div>
 
         {/* Save Button (conditional) */}
-        {!isAutoSaveEnabled && (
+        {(!isAutoSaveEnabled || status === 'error') && (
           <Button
-            onClick={handleSave}
-            title="Save Changes"
+            onClick={saveDocument}
+            disabled={status === 'unreadable'}
+            title={hu.headerSave}
             variant="default" // Use default solid button style from shadcn/ui
             size="default"
-            className={`${isDarkTheme ? 'bg-green-600 text-white hover:bg-green-800' : 'bg-green-600 text-white hover:bg-green-800'}`}
+            className="bg-green-600 text-white hover:bg-green-800"
           >
             <Save size={18} className="mr-1" />
             {hu.headerSave}
           </Button>
         )}
+        <span role="status" className={`text-xs ${status === 'error' ? 'text-red-600' : textColorClasses}`}>
+          {hu.saveStatus[status]}
+        </span>
       </div>
 
       <div className="flex items-center space-x-2">

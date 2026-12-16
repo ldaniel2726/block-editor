@@ -64,7 +64,7 @@ const ColumnsBlock: React.FC<ColumnsBlockProps & BlockComponentProps> = (combine
       {(childBlockIds && childBlockIds.length > 0) || showPlaceholderInThisBlock ? (
         <SortableContext id={blockId} items={childBlockIds} strategy={verticalListSortingStrategy}>
           {(() => {
-            const itemsToRender: JSX.Element[] = [];
+            const itemsToRender: React.JSX.Element[] = [];
             let placeholderHasBeenRendered = false;
 
             if (showPlaceholderInThisBlock) {

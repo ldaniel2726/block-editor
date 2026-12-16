@@ -1,5 +1,4 @@
 import { create, StateCreator } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
 // Import the actual blockConfig object and necessary types
 import { blockConfig, type BlockConfig } from '@/blockConfig'; 
 import { produce } from 'immer';
@@ -109,15 +108,7 @@ const editorStateCreator: StateCreator<BlockEditorState> = (set) => ({
   resetBlocks: (blocks: BlockInstance[] = []) => set({ blocks, selectedBlockId: null }),
 });
 
-export const useBlockEditorStore = create<BlockEditorState>()(
-  persist(
-    editorStateCreator,
-    {
-      name: 'block-editor-storage', // name of the item in the storage (must be unique)
-      storage: createJSONStorage(() => localStorage), // (optional) by default, 'localStorage' is used
-    }
-  )
-);
+export const useBlockEditorStore = create<BlockEditorState>(editorStateCreator);
 
 // Helper to get block config (ensuring it's typed if found)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -4,7 +4,6 @@ import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
 import { useSortable } from '@dnd-kit/sortable'; // Removed SortableContext, verticalListSortingStrategy
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical, Trash2 } from 'lucide-react';
-import Placeholder from './Placeholder'; // Assuming Placeholder.tsx is in the same directory or adjust path
 import { PlaceholderInfo } from '@/types'; // Imported from centralized types
 
 interface SortableChildItemProps {
