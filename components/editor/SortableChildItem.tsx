@@ -3,7 +3,8 @@ import { useBlockEditorStore, getBlockConfigByType } from '@/store/useBlockEdito
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore';
 import { useSortable } from '@dnd-kit/sortable'; // Removed SortableContext, verticalListSortingStrategy
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Trash2 } from 'lucide-react';
+import { duplicate } from '@/store/duplicate';
+import { Copy, GripVertical, Trash2 } from 'lucide-react';
 import { PlaceholderInfo } from '@/types'; // Imported from centralized types
 
 interface SortableChildItemProps {
@@ -103,6 +104,11 @@ const SortableChildItem: React.FC<SortableChildItemProps> = ({ blockId, placehol
       
       {(selectedBlockId === block.id || isDragging) && (
         <div className="absolute top-1 right-1 z-10 flex gap-1">
+          <button title="Másolat készítése" aria-label="Másolat készítése"
+            className="flex items-center justify-center bg-zinc-800 text-white w-5 h-5 rounded-full"
+            onClick={event => { event.stopPropagation(); duplicate(block.id); }}>
+            <Copy size={12} />
+          </button>
           <button 
             onClick={(e) => { e.stopPropagation(); removeBlock(block.id); }}
             className="bg-destructive text-destructive-foreground p-1 rounded-full hover:bg-destructive/80 text-xs w-5 h-5 flex items-center justify-center"
