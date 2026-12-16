@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { connectHistory } from '@/store/history';
 import { connectDocumentStorage } from '@/store/documentStorage';
+import { handleShortcut } from '@/lib/shortcuts';
 import dynamic from 'next/dynamic';
 import { useEditorSettingsStore } from '@/store/useEditorSettingsStore'; // Added
 
@@ -23,6 +24,11 @@ export default function EditorPage() {
     setIsClient(true);
     const stopHistory = connectHistory();
     return () => { stopHistory(); disconnect(); };
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
   if (!isClient) {
