@@ -4,14 +4,26 @@ import { hu } from '@/locales/hu';
 import { blockConfig } from '@/blockConfig';
 import { PlusCircle } from 'lucide-react';
 
+const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
 const BlockSelector: React.FC = () => {
   const { addBlock } = useBlockEditorStore();
+
+  const [query, setQuery] = React.useState('');
+  const choices = Object.entries(blockConfig).filter(([type, config]) =>
+    normalize(config.name + ' ' + type).includes(normalize(query.trim()))
+  );
 
   return (
     <div className="w-64 bg-zinc-900 p-4 text-gray-100 border-r border-zinc-950 h-screen overflow-y-auto">
       <h3 className="text-lg font-semibold mb-4">{hu.addBlocksTitle}</h3>
+      <input type="search" aria-label="Blokk keresése" placeholder="Blokk keresése…"
+        className="mb-3 w-full rounded border border-zinc-600 bg-zinc-800 px-3 py-2 text-sm"
+        value={query} onChange={event => setQuery(event.target.value)}
+        onKeyDown={event => { if (event.key === 'Escape') setQuery(''); }} />
+      {!choices.length && <p className="text-sm text-zinc-300">Nincs találat.</p>}
       <div className="space-y-2">
-        {Object.entries(blockConfig).map(([type, config]) => (
+        {choices.map(([type, config]) => (
           <button
             key={type}
             onClick={() => addBlock(type as BlockType)}
