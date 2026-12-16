@@ -15,8 +15,15 @@ test('named copies survive edits to the live draft', async ({ page }) => {
   await page.reload();
   await expect(rendered).toHaveCount(2);
   await page.getByText('Fájl', { exact: true }).click();
-  const confirmed = page.waitForEvent('dialog').then(dialog => dialog.accept());
-  await page.getByText('Landing', { exact: true }).click();
-  await confirmed;
+  const copy = page.getByRole('button', { name: 'Landing', exact: true });
+  await expect(copy).toBeVisible();
+  let prompt = '';
+  page.once('dialog', async dialog => {
+    prompt = dialog.message();
+    await dialog.accept();
+  });
+  await copy.press('Enter');
+  await expect(page.getByLabel('Másolat neve')).toHaveValue('Landing');
+  expect(prompt).toContain('Lecseréled');
   await expect(rendered).toHaveCount(1);
 });
