@@ -134,7 +134,7 @@ const ContainerBlock: React.FC<ContainerBlockProps & BlockComponentProps> = (com
           </div>
         </SortableContext>
       ) : (
-        <div className="text-center text-gray-500 py-8">{hu.containerNoChildren}</div>
+        <div data-editor-hint="" className="text-center text-gray-500 py-8">{hu.containerNoChildren}</div>
       )}
     </div>
   );
