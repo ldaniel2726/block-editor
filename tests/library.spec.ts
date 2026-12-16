@@ -27,3 +27,11 @@ test('named copies survive edits to the live draft', async ({ page }) => {
   expect(prompt).toContain('Lecseréled');
   await expect(rendered).toHaveCount(1);
 });
+
+test('file menu stays in the viewport on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('./');
+  await page.getByText('Fájl', { exact: true }).click();
+  await expect(page.getByLabel('Másolat neve')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('Mentés másként')).toBeInViewport({ ratio: 1 });
+});

@@ -33,9 +33,9 @@ export default function Documents() {
     setName(title);
   }
   return (
-    <details className="relative" onToggle={event => { if (event.currentTarget.open) safely(() => {}); }}>
+    <details className="static" onToggle={event => { if (event.currentTarget.open) safely(() => {}); }}>
       <summary className="cursor-pointer flex items-center gap-1 p-2 text-sm"><Files size={17}/> Fájl</summary>
-      <div className="absolute right-0 mt-2 w-72 max-h-[70vh] overflow-auto rounded-lg bg-zinc-900 text-zinc-100 shadow-xl p-4 text-sm">
+      <div className="absolute left-2 top-full w-72 max-w-[95%] max-h-[70vh] overflow-auto rounded-lg bg-zinc-900 text-zinc-100 shadow-xl p-4 text-sm">
         <ImportBackup />
         <h3 className="font-semibold mb-2">Helyi másolatok</h3>
         <form className="flex gap-2" onSubmit={event => { event.preventDefault(); safely(save); }}>
