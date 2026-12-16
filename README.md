@@ -42,3 +42,7 @@ The Playwright tests start the production build on port 3127. They cover manual 
 ## GitHub Pages
 
 CI lints the project, builds a static export with `GITHUB_PAGES=true` and runs the same Chromium tests at the published base path. Only a passing push to main can deploy. Local development and the normal production build still use the site root.
+
+## Keyboard shortcuts
+
+Use Ctrl (or Command on macOS) with S to save, Z to undo and Shift+Z to redo. Text fields keep their own undo history. Escape exits preview or clears the canvas selection.
