@@ -10,6 +10,7 @@ import { useEditorSettingsStore } from '../../store/useEditorSettingsStore';
 import { saveDocument, useSaveStatus } from '@/store/documentStorage';
 import { hu } from '@/locales/hu';
 import Backup from './Backup';
+import ExportPage from './ExportPage';
 
 const Header: React.FC = () => {
   const {
@@ -42,7 +43,7 @@ const Header: React.FC = () => {
 
   return (
     <header className={`p-2 flex flex-wrap gap-1 items-center justify-between shadow-md sticky top-0 z-50 ${headerThemeClasses}`}>
-      <div className="flex items-center space-x-2">
+      <div className="flex flex-wrap items-center gap-1">
         {/* Auto-save Toggle */}
         <div className="flex items-center space-x-2 p-2">
           <Switch
@@ -71,10 +72,10 @@ const Header: React.FC = () => {
         <span role="status" className={`text-xs ${status === 'error' ? 'text-red-600' : textColorClasses}`}>
           {hu.saveStatus[status]}
         </span>
-        {!isPreviewMode && <Backup />}
+        {isPreviewMode ? <ExportPage /> : <Backup />}
       </div>
 
-      <div className="flex items-center space-x-2">
+      <div className="flex flex-wrap items-center gap-1">
         {!isPreviewMode && <>
           <button title="Visszavonás" className="p-2 disabled:opacity-30" disabled={!canUndo} onClick={undo}><Undo2 size={18} /></button>
           <button title="Újra" className="p-2 disabled:opacity-30" disabled={!canRedo} onClick={redo}><Redo2 size={18} /></button>
@@ -103,7 +104,7 @@ const Header: React.FC = () => {
         </button>
       </div>
 
-      <div className="flex items-center space-x-2">
+      <div className="flex flex-wrap items-center gap-1">
         {!isPreviewMode && <Documents />}
         <button
           onClick={togglePreviewMode}
