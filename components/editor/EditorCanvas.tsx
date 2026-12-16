@@ -105,6 +105,16 @@ const EditorCanvas: React.FC = () => {
     // Fetch the latest global blocks state directly for manipulation
     const currentGlobalBlocks = useBlockEditorStore.getState().blocks;
 
+    // A block cannot contain itself, directly or through another layout.
+    const visited = new Set([activeId]);
+    let target = currentGlobalBlocks.find(block => block.id === overId);
+    while (target) {
+      if (visited.has(target.id)) return;
+      visited.add(target.id);
+      const parent = target.parentId;
+      target = parent ? currentGlobalBlocks.find(block => block.id === parent) : undefined;
+    }
+
     // Scenario 1: Reordering top-level blocks
     console.log(`Scenario 1 check: activeId=${activeId}, overId=${overId}, activeParent=${activeData?.parentId}, overParent=${overData?.parentId}, overIsParentContainer=${overData?.isParentContainer}`);
     if (activeData && overData && !activeData.parentId && !overData.parentId && !overData.isParentContainer && activeId !== overId) {
